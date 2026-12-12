@@ -40,7 +40,6 @@ from analysis.kinematics import (
 )
 from analysis.synthesis import BayesianResult
 from analysis.terrain import ElevationGrid
-from analysis.weather import ERA5Field, NCEPUpperAir
 
 
 def _clean_val(v):
@@ -175,8 +174,14 @@ def _depth_histogram_data(syn: BayesianResult) -> List[dict]:
     ]
 
 
+def _fmt_opt_int(val, suffix: str = "") -> str:
+    if val is None or (isinstance(val, (float, np.floating)) and not np.isfinite(val)):
+        return "N/A"
+    return f"{round(float(val))}{suffix}"
+
+
 def format_priority_kml(priority_boxes: List[dict]) -> str:
-    """Reference XML-escaped KML generator matching docs/app.js exportPriorityKML()."""
+    """Canonical XML-escaped KML 2.2 generator for unscanned priority corridors P1-P3."""
     placemarks = []
     for b in priority_boxes[:3]:
         bid = str(b["box_id"]).split("_")[0]
@@ -189,10 +194,11 @@ def format_priority_kml(priority_boxes: List[dict]) -> str:
                 f"{b['lon_min']},{b['lat_min']},0",
             ]
         )
-        name = xml_escape(f"{bid} ({float(b['posterior_mass_pct']):.2f}%)")
+        mass_str = f"{float(b['posterior_mass_pct']):.2f}%" if b.get("posterior_mass_pct") is not None else "N/A"
+        name = xml_escape(f"{bid} ({mass_str})")
         desc = xml_escape(
-            f"{b['label']} | Median depth: {round(float(b['depth_median_m']))} m | "
-            f"Area: {round(float(b['unscanned_area_km2']))} km2 | Asset: {b['required_asset_class']}"
+            f"{b.get('label', bid)} | Median depth: {_fmt_opt_int(b.get('depth_median_m'), ' m')} | "
+            f"Area: {_fmt_opt_int(b.get('unscanned_area_km2'), ' km2')} | Asset: {b.get('required_asset_class', 'N/A')}"
         )
         placemarks.append(
             f"    <Placemark>\n"
@@ -201,23 +207,61 @@ def format_priority_kml(priority_boxes: List[dict]) -> str:
             f"      <Polygon><outerBoundaryIs><LinearRing><coordinates>{coords}</coordinates></LinearRing></outerBoundaryIs></Polygon>\n"
             f"    </Placemark>"
         )
+    body = ("\n" + "\n".join(placemarks)) if placemarks else ""
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<kml xmlns="http://www.opengis.net/kml/2.2">\n'
         "  <Document>\n"
-        "    <name>TC-48 (1965) Unscanned Priority Corridors P1-P3</name>\n"
-        + "\n".join(placemarks)
+        "    <name>TC-48 (1965) Unscanned Priority Corridors P1-P3</name>"
+        + body
         + "\n  </Document>\n"
         "</kml>\n"
     )
 
 
+def format_priority_geojson(priority_boxes: List[dict]) -> str:
+    """Canonical GeoJSON FeatureCollection generator for unscanned priority corridors P1-P3."""
+    features = []
+    for b in priority_boxes[:3]:
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "box_id": b["box_id"],
+                    "label": b.get("label", ""),
+                    "posterior_mass_pct": _clean_val(b.get("posterior_mass_pct")),
+                    "unscanned_area_km2": _clean_val(b.get("unscanned_area_km2")),
+                    "depth_median_m": _clean_val(b.get("depth_median_m")),
+                    "pct_over_200m_depth": _clean_val(b.get("pct_over_200m_depth")),
+                    "peak_lat": _clean_val(b.get("peak_lat")),
+                    "peak_lon": _clean_val(b.get("peak_lon")),
+                    "required_asset_class": b.get("required_asset_class", ""),
+                },
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [
+                        [
+                            [float(b["lon_min"]), float(b["lat_min"])],
+                            [float(b["lon_max"]), float(b["lat_min"])],
+                            [float(b["lon_max"]), float(b["lat_max"])],
+                            [float(b["lon_min"]), float(b["lat_max"])],
+                            [float(b["lon_min"]), float(b["lat_min"])],
+                        ]
+                    ],
+                },
+            }
+        )
+    fc = {
+        "type": "FeatureCollection",
+        "name": "TC48_1965_Priority_Corridors_P1_P3",
+        "features": features,
+    }
+    return json.dumps(fc, ensure_ascii=False, indent=2) + "\n"
+
+
 def export_web_bundle(
     *,
     mike_df: pd.DataFrame,
-    wx_df: pd.DataFrame,
-    era5: ERA5Field,
-    ncep: NCEPUpperAir,
     drifter_summary: pd.DataFrame,
     bench_df: pd.DataFrame,
     df1: pd.DataFrame,
@@ -231,7 +275,7 @@ def export_web_bundle(
     land_geom,
     out_dir: Path | None = None,
 ) -> Path:
-    """Write docs/data/tc48_web.json and docs/data/overlay_S1..S7.png from verified pipeline objects."""
+    """Write docs/data/tc48_web.json, overlay_S1..S7.png, and P1-P3 KML/GeoJSON from verified pipeline objects."""
     target = out_dir or DOCS_DATA
     target.mkdir(parents=True, exist_ok=True)
 
@@ -300,6 +344,7 @@ def export_web_bundle(
         geod = Geod(ellps="WGS84")
         union_poly = unary_union([b.polygon for b in boxes])
         exp_georef_union_ha = round(abs(geod.geometry_area_perimeter(union_poly)[0]) / 1e4, 1)
+        exp_georef_diff_ha = round(exp_georef_sum_ha - exp_georef_union_ha, 1)
     else:
         total_captured_pct = 0.0
         exp_median_depth_m = 0.0
@@ -307,6 +352,12 @@ def export_web_bundle(
         exp_published_ha = 0.0
         exp_georef_sum_ha = 0.0
         exp_georef_union_ha = 0.0
+        exp_georef_diff_ha = 0.0
+
+    exp3_item = next((e for e in exp_list if e["id"] == "Exp3"), None)
+    exp3_pub_ha = round(float(exp3_item["published_ha"]), 0) if exp3_item else 0.0
+    exp3_georef_ha = round(float(exp3_item["georef_polygon_ha"]), 1) if exp3_item else 0.0
+    exp3_ratio = round(exp3_georef_ha / exp3_pub_ha, 2) if exp3_pub_ha > 0 else 0.0
 
     # 5. All 3 Oct 31, 2017 NOAA drifters hourly tracks
     bench_tc = bench_df[bench_df["category"] == "TC48_Oct31_2017_NOAA_Drifter"].set_index("drifter_id")
@@ -403,6 +454,10 @@ def export_web_bundle(
             "exp_published_ha": exp_published_ha,
             "exp_georef_sum_ha": exp_georef_sum_ha,
             "exp_georef_union_ha": exp_georef_union_ha,
+            "exp_georef_diff_ha": exp_georef_diff_ha,
+            "exp3_published_ha": exp3_pub_ha,
+            "exp3_georef_ha": exp3_georef_ha,
+            "exp3_ratio": exp3_ratio,
             "decl_howard_deg": round(float(declination_1965(*HOWARD, alt_km=0.0)), 2),
             "decl_limon_deg": round(float(declination_1965(*LIMON, alt_km=0.0)), 2),
             "mike5_offset_nm": round(float(mike_df.iloc[1]["offset_from_flip_nm"]), 2),
@@ -479,4 +534,10 @@ def export_web_bundle(
 
     out_json = target / "tc48_web.json"
     out_json.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (target / "tc48-priority-corridors-P1-P3.kml").write_text(
+        format_priority_kml(bundle["priority_boxes"]), encoding="utf-8"
+    )
+    (target / "tc48-priority-corridors-P1-P3.geojson").write_text(
+        format_priority_geojson(bundle["priority_boxes"]), encoding="utf-8"
+    )
     return out_json

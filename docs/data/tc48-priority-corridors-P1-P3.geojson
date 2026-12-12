@@ -1,0 +1,129 @@
+{
+  "type": "FeatureCollection",
+  "name": "TC48_1965_Priority_Corridors_P1_P3",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "box_id": "P1_Deep_MikeRoute_Sixaola_Bocas",
+        "label": "Corridor P1: Unscanned Mike Route Slope & Basin (Off Sixaola–Bocas / A1)",
+        "posterior_mass_pct": 50.5917,
+        "unscanned_area_km2": 2860.8541,
+        "depth_median_m": 1343.1087,
+        "pct_over_200m_depth": 91.3478,
+        "peak_lat": 9.7,
+        "peak_lon": -82.52,
+        "required_asset_class": "Deep-tow SSS / 2,000 m AUV (HUGIN / REMUS 6000)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.6,
+              9.48
+            ],
+            [
+              -82.06,
+              9.48
+            ],
+            [
+              -82.06,
+              9.96
+            ],
+            [
+              -82.6,
+              9.96
+            ],
+            [
+              -82.6,
+              9.48
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "box_id": "P2_Nearshore_Slope_Limon_PtoViejo",
+        "label": "Corridor P2: Unscanned Slope & Gap (Off Limón–Cahuita–Puerto Viejo–Manzanillo)",
+        "posterior_mass_pct": 21.0109,
+        "unscanned_area_km2": 1267.4274,
+        "depth_median_m": 484.2194,
+        "pct_over_200m_depth": 57.971,
+        "peak_lat": 9.74,
+        "peak_lon": -82.62,
+        "required_asset_class": "Mid-depth AUV (200–1,400 m) + Shallow Gap SSS (<200 m)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.0,
+              9.6
+            ],
+            [
+              -82.6,
+              9.6
+            ],
+            [
+              -82.6,
+              10.04
+            ],
+            [
+              -83.0,
+              10.04
+            ],
+            [
+              -83.0,
+              9.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "box_id": "P3_Deep_MikeRoute_Bocas_Escudo",
+        "label": "Corridor P3: Unscanned Mike Route Mid-Corridor (Bocas–Escudo / A0)",
+        "posterior_mass_pct": 16.0899,
+        "unscanned_area_km2": 3414.7209,
+        "depth_median_m": 1757.0549,
+        "pct_over_200m_depth": 91.2857,
+        "peak_lat": 9.48,
+        "peak_lon": -81.92,
+        "required_asset_class": "Deep-tow SSS / 2,500 m AUV"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.06,
+              9.24
+            ],
+            [
+              -81.5,
+              9.24
+            ],
+            [
+              -81.5,
+              9.74
+            ],
+            [
+              -82.06,
+              9.74
+            ],
+            [
+              -82.06,
+              9.24
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

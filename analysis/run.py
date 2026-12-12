@@ -135,9 +135,6 @@ def main(argv: list[str] | None = None) -> None:
     # 8. Export pipeline-verified interactive web bundle into docs/data/
     web_json = export_web_bundle(
         mike_df=mike_df,
-        wx_df=wx_df,
-        era5=era5,
-        ncep=ncep,
         drifter_summary=drifter_summary,
         bench_df=bench_df,
         df1=df1,

@@ -7,6 +7,7 @@
 
   const I18N = {
     es: {
+      page_title: "Avión TC-48 (1965) · Atlas Forense Interactivo",
       nav_map: "Mapa",
       nav_timeline: "Cronología",
       nav_aero: "Descenso",
@@ -21,9 +22,7 @@
       honesty_body:
         "Este análisis <strong>no es una detección física del avión</strong> ni invalida las búsquedas en tierra. Aporta un mapa abierto y auditable que muestra qué sectores marítimos profundos nunca fueron barridos, construido sobre el archivo y las expediciones que las familias y la Fundación TC-48 hicieron públicos.",
       kpi_m5_label: "Error histórico en MIKE 5",
-      kpi_m5_sub: "38,07 MN al SE en cartas FLIP 1965 vs. Panorama 1968",
       kpi_missed_label: "Probabilidad marítima sin sonar",
-      kpi_missed_sub: "El 97% de 2015–2018 operó en plataforma <200 m",
       kpi_deep_label: "Masa posterior en aguas >200 m",
       kpi_deep_sub: "Sobre el talud y cuenca bajo MIKE ROUTE real",
       kpi_top3_label: "Concentrado en 3 cajas disjuntas",
@@ -52,7 +51,7 @@
       base_dark: "Oscuro",
       base_ocean: "Océano",
       base_sat: "Satelital",
-      hud_hint: "Mové el cursor o tocá el mapa para inspeccionar profundidad GMRT y desvío",
+      hud_hint: "Mové el cursor o tocá el mapa para inspeccionar profundidad (~2,2 km GMRT/ETOPO) y desvío",
       leg_mike_real: "MIKE ROUTE real (FLIP 1965)",
       leg_mike_myth: "Ruta con M-5 mito (1968)",
       leg_iso200: "Isobata 200 m (GMRT)",
@@ -140,6 +139,7 @@
       ],
     },
     en: {
+      page_title: "TC-48 Aircraft (1965) · Interactive Forensic Atlas",
       nav_map: "Map",
       nav_timeline: "Timeline",
       nav_aero: "Descent",
@@ -154,9 +154,7 @@
       honesty_body:
         "This study is <strong>not a wreckage detection</strong> and does not dismiss terrestrial searches. It provides an open, auditable map showing which deep-water corridors were never scanned, built directly upon the logs and expedition maps made public by the families and Fundación TC-48.",
       kpi_m5_label: "Historical MIKE 5 error",
-      kpi_m5_sub: "38.07 NM SE on 1965 FLIP charts vs. 1968 Panorama",
       kpi_missed_label: "Maritime probability unscanned",
-      kpi_missed_sub: "97% of 2015–2018 sonar stayed on <200 m shelf",
       kpi_deep_label: "Posterior mass deeper than 200 m",
       kpi_deep_sub: "Along the continental slope beneath real MIKE ROUTE",
       kpi_top3_label: "Captured by 3 disjoint boxes",
@@ -185,7 +183,7 @@
       base_dark: "Dark",
       base_ocean: "Ocean",
       base_sat: "Satellite",
-      hud_hint: "Move cursor or tap map to inspect GMRT depth & airway offset",
+      hud_hint: "Move cursor or tap map to inspect depth (~2.2 km grid) & airway offset",
       leg_mike_real: "Real MIKE ROUTE (1965 FLIP)",
       leg_mike_myth: "Erroneous 1968 M-5 route",
       leg_iso200: "200 m isobath (GMRT)",
@@ -304,10 +302,116 @@
     en: { very_high: "very high (10–11 a.m. SAR overlap)", high: "high", low: "low", no: "none", unknown: "undated" },
   };
 
+  const RECOVERY_ES = {
+    A1: { unit: "Aeronave AF-50967", items: "Restos flotantes blanco brillante (42,64 MN ESE Limón; +1,46 MN de MIKE ROUTE)", source: "Reporte JT (OBJETOS AVISTADOS)" },
+    A0: { unit: "Aeronave 782-173", items: "Restos flotantes entre Escudo y Bocas (−2,07 MN de MIKE ROUTE)", source: "Reporte JT (OBJETOS AVISTADOS)" },
+    B1: { unit: "Unidad 542", items: "Restos y balsa salvavidas amarilla (22,4 MN al S de M-5)", source: "Log Albrook / Reporte JT" },
+    B2: { unit: "Unidad 542", items: "9 chalecos salvavidas a 3 mi de Río Veraguas", source: "Reporte JT" },
+    B0: { unit: "U-10 / 542", items: "15 chalecos salvavidas y 1 balsa", source: "Reporte JT" },
+    N1: { unit: "Bote María Rosa", items: "1 chaleco recuperado (otros 5 entregados a Crash Boat 903 con sello PNM y mordeduras de tiburón)", source: "Reporte JT / GSAF #1394" },
+    B2_BODY: { unit: "Aeronave 173", items: "1 cuerpo con chaleco a 3 mi de Río Veraguas (no recuperado)", source: "Reporte JT / GSAF #1394" },
+    N2: { unit: "HU-16 Albatross (U-16)", items: "1 tubo de oxígeno en playa; 1 gorra; 1 chaleco cerca de Río Coclé del Norte", source: "Reporte JT" },
+    N3: { unit: "USAF Crash Boat 923", items: "2 chalecos salvavidas recuperados", source: "Reporte JT" },
+    DC_VEST: { unit: "USS Dodge County (LST-722)", items: "Chaleco amarillo Vinaia/Vinaix sellado Prefectura Nacional Marítima 18 Sept 1964 N.º 19079", source: "Bitácora USS Dodge County p. 11" },
+    N4: { unit: "Unidad N4", items: "1 fragmento de revestimiento interior de fuselaje y caja semiquemada rotulada «explosivos»", source: "Reporte JT" },
+    N5: { unit: "Unidad 0276 / área Dodge County", items: "1 chaleco salvavidas con manchas de sangre", source: "Reporte JT" },
+    DC_SHIRT: { unit: "USS Dodge County (LST-722)", items: "1 camisa militar azul industria argentina (siguiendo línea de deriva con lancha USAF)", source: "Bitácora USS Dodge County p. 12" },
+    DC_PEREYRA: { unit: "USS Dodge County (LST-722)", items: "Blusa azul FAA; Pasaporte Oficial N.º 13176 y certificado de vacuna del cadete Julio Mario Pereyra", source: "Bitácora USS Dodge County p. 12" },
+    C1: { unit: "U-10 (96) / 766", items: "3 chalecos y restos blancos derivando SO→NE a 1–5 mi de Fort Sherman / Río Chagres", source: "Reporte JT (OBJETOS AVISTADOS)" },
+  };
+
+  const WITNESS_ES = {
+    W02: {
+      witness: "Elena Garay Sánchez (jóvenes en cayuco de Tierra Oscura)",
+      location: "Loma Partida / Buena Esperanza (Bocas del Toro)",
+      notes: "Anclado a la mañana del Día de la Independencia de Panamá; explosión y bola de fuego hacia el mar.",
+    },
+    W03: {
+      witness: "Sr. Castañeda",
+      location: "Desembocadura del Río Sixaola (frontera CR–Panamá)",
+      notes: "Reportado el 4/11; la Exp. 2 (3.500 ha) barrió la costa de CR frente a Sixaola con resultado negativo.",
+    },
+    W04: {
+      witness: "Testigo anónimo de Playa Negra",
+      location: "Playa Negra (Cahuita)",
+      notes: "Caminó 42 km hasta Limón; Exp. 1 (6.500 ha) negativa; la Fundación TC-48 advierte posible confusión con C-130 SAR.",
+    },
+    W05: {
+      witness: "Telma Rodríguez Swaby",
+      location: "Sixaola (frontera CR)",
+      notes: "Declaración formal de 1965; 3,4 h después del incendio (12:36Z) → coincide con el despliegue SAR USAF SC-54D/C-130 (15:30Z).",
+    },
+    W06: {
+      witness: "Juan Medrano Gómez",
+      location: "Penshurst (Limón)",
+      notes: "Declaración formal de 1965; 3,4 h después del incendio → coincide con vuelos SAR USAF SC-54D/C-130 a baja altura.",
+    },
+    W07: {
+      witness: "Amado y Gladys Alvarado (+27 trabajadores)",
+      location: "Finca Bonifacio Penshurst → Pandora",
+      notes: "Cola gris plomo azulada virando al SO hacia Pandora; 3,4–4,4 h post-emergencia (solapamiento con SC-54D/C-130).",
+    },
+    W08: {
+      witness: "Rosalio Valladares Flores",
+      location: "Valle La Estrella (Vesta/Pandora/Fortuna)",
+      notes: "Crónica secundaria sin hora primaria ni acimut registrado en acta.",
+    },
+    W09: {
+      witness: "Pobladores de Almirante e Isla Colón (control negativo)",
+      location: "Almirante / Isla Colón (Bocas del Toro)",
+      notes: "Relevamiento de La Estrella de Panamá sin memoria colectiva de avión bajo incendiándose sobre las localidades principales.",
+    },
+    W10: {
+      witness: "Gerardo Zamora (Teletica 2008) y relatos de Coroma 1967",
+      location: "Coroma / Alto Telire / Fila Matama (Talamanca)",
+      notes: "+34 expediciones terrestres (incl. Operación Esperanza I–VII y verificaciones 2021–22) hallaron cero restos.",
+    },
+  };
+
+  const WITNESS_TIME_LABELS = {
+    es: {
+      early_morning_Nov3: "Madrugada 3/11",
+      morning_compatible: "Mañana compatible",
+      morning_Nov3: "Mañana 3/11",
+      undated: "Sin fecha precisa",
+      Nov3_1965: "3/11/1965",
+      "1967_and_2008": "1967 y 2008",
+    },
+    en: {
+      early_morning_Nov3: "Early morning Nov 3",
+      morning_compatible: "Morning (compatible)",
+      morning_Nov3: "Morning Nov 3",
+      undated: "Undated",
+      Nov3_1965: "Nov 3, 1965",
+      "1967_and_2008": "1967 and 2008",
+    },
+  };
+
+  const TIMELINE_STATION_ES = {
+    "TC-48 -> Panama FAA": "TC-48 → Panamá FAA",
+    "TC-48 -> David Tower": "TC-48 → Torre David",
+    "TC-48 -> Tegucigalpa 5619 kHz": "TC-48 → Tegucigalpa 5619 kHz",
+    "TC-48 -> LACSA 616": "TC-48 → LACSA 616",
+    "Puerto Limon Fire Chief": "Jefe de Bomberos de Puerto Limón",
+    "Puerto Limon": "Puerto Limón",
+  };
+
+  const TIMELINE_SOURCE_ES = {
+    "NOAA solar calculation": "Cálculo solar NOAA",
+    "Balboa telex 031153 MBLBYS": "Télex Balboa 031153 MBLBYS",
+    "OC65-58A / Ancon FAA log": "OC65-58A / Log Ancón FAA",
+    "Protti signed affidavit (Aug 31 1966)": "Declaración jurada Protti (31/8/1966)",
+    "Protti affidavit + Albrook 03/1105/rc": "Declaración Protti + Albrook 03/1105/rc",
+    "Limon Fire Chief affidavit (Sep 6 1966)": "Acta Bomberos Limón (6/9/1966)",
+    "Protti affidavit / OP66-36A": "Declaración Protti / OP66-36A",
+    "OP66-36A / Limon Fire Chief": "OP66-36A / Bomberos Limón",
+  };
+
   const state = {
     lang: "es",
     data: null,
     map: null,
+    mapOffline: false,
     basemap: "dark",
     basemaps: {},
     layers: {},
@@ -338,15 +442,6 @@
 
   function nmUnit() {
     return state.lang === "es" ? "MN" : "NM";
-  }
-
-  function escapeXml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&apos;");
   }
 
   function fmtNum(v, dec = 1) {
@@ -403,8 +498,9 @@
   }
 
   function findPriorityBox(lat, lon) {
+    // Half-open [lat_min, lat_max) x [lon_min, lon_max) matching analysis/synthesis.py disjoint box indexing
     for (const b of state.data.priority_boxes) {
-      if (lat >= b.lat_min && lat <= b.lat_max && lon >= b.lon_min && lon <= b.lon_max) {
+      if (lat >= b.lat_min && lat < b.lat_max && lon >= b.lon_min && lon < b.lon_max) {
         return b.box_id.split("_")[0];
       }
     }
@@ -492,19 +588,27 @@
   }
 
   // ---- MAP CONSTRUCTION (graceful fallback if Leaflet CDN is unavailable) ----
-  function initMap() {
+  function renderMapOfflineFallback() {
     const mapEl = document.getElementById("leaflet-map");
+    if (!mapEl) return;
+    mapEl.innerHTML = `
+      <div style="padding:36px 24px;color:#f4f5ec;font-family:var(--sans);max-width:560px;margin:0 auto;text-align:center;">
+        <p style="font-family:var(--mono);color:#f2dc69;font-size:0.8rem;margin-bottom:8px;">
+          ${state.lang === "es" ? "LIBRERÍA DE MAPA NO DISPONIBLE" : "MAP LIBRARY UNAVAILABLE"}
+        </p>
+        <p style="margin:0;font-size:0.92rem;color:#cfe0e8;">
+          ${state.lang === "es"
+            ? "No se pudo cargar Leaflet desde CDN (modo sin conexión o red restringida). Todos los indicadores, cronología, gráficos SVG, tablas y descargas KML/GeoJSON siguen funcionando normalmente debajo."
+            : "Leaflet map library could not be loaded from CDN (offline or restricted network). All KPIs, timeline, SVG charts, tables, and KML/GeoJSON downloads below remain fully functional."}
+        </p>
+      </div>
+    `;
+  }
+
+  function initMap() {
     if (typeof window.L === "undefined") {
-      mapEl.innerHTML = `
-        <div style="padding:36px 24px;color:#f4f5ec;font-family:var(--sans);max-width:560px;margin:0 auto;text-align:center;">
-          <p style="font-family:var(--mono);color:#f2dc69;font-size:0.8rem;margin-bottom:8px;">MAP LIBRARY UNAVAILABLE</p>
-          <p style="margin:0;font-size:0.92rem;color:#cfe0e8;">
-            ${state.lang === "es"
-              ? "No se pudo cargar Leaflet desde CDN (modo sin conexión o red restringida). Todos los indicadores, cronología, gráficos SVG, tablas y exportaciones KML/GeoJSON siguen funcionando normalmente debajo."
-              : "Leaflet map library could not be loaded from CDN (offline or restricted network). All KPIs, timeline, SVG charts, tables, and KML/GeoJSON downloads below remain fully functional."}
-          </p>
-        </div>
-      `;
+      state.mapOffline = true;
+      renderMapOfflineFallback();
       document.getElementById("map-panel").classList.add("hidden");
       document.getElementById("inspector-hud").classList.add("hidden");
       return false;
@@ -544,11 +648,13 @@
       ]),
       ocean: L.layerGroup([
         L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", {
-          maxZoom: 13,
+          maxNativeZoom: 13,
+          maxZoom: 14,
           attribution: "Tiles &copy; Esri — GEBCO / NOAA Ocean Basemap",
         }),
         L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}", {
-          maxZoom: 13,
+          maxNativeZoom: 13,
+          maxZoom: 14,
           opacity: 0.85,
         }),
       ]),
@@ -627,7 +733,7 @@
       .bindPopup(() => `
         <div class="pop-title">${state.lang === "es" ? "Corte radar Semaphore Hill (110 MN TBG)" : "Semaphore Hill Radar Cutoff (110 NM TBG)"}</div>
         <div class="pop-mono">${fmtNum(d.meta.radar_cutoff.dist_past_m5_nm, 1)} ${nmUnit()} ${state.lang === "es" ? "NO" : "NW"} M-5 · ${fmtNum(d.meta.radar_cutoff.dist_from_semaphore_nm, 1)} ${nmUnit()}</div>
-        <div>4/3-Earth: ${fmtNum(d.meta.radar_cutoff.min_alt_geometric_43_ft, 0)} ft (${fmtNum(0.25, 2)}° tilt: ${fmtNum(d.meta.radar_cutoff.min_alt_with_025deg_tilt_ft, 0)} ft)</div>
+        <div>${state.lang === "es" ? "Tierra 4/3:" : "4/3-Earth:"} ${fmtNum(d.meta.radar_cutoff.min_alt_geometric_43_ft, 0)} ft (${state.lang === "es" ? `inclinación ${fmtNum(0.25, 2)}°` : `${fmtNum(0.25, 2)}° tilt`}: ${fmtNum(d.meta.radar_cutoff.min_alt_with_025deg_tilt_ft, 0)} ft)</div>
       `)
       .addTo(gReal);
     state.layers.mike_real = gReal;
@@ -687,12 +793,18 @@
       const isPrimary = r.tier === "primary_deck_log" || r.tier === "confirmed_recovery";
       const icon = isAir ? diamondIcon("#ff5252", 12) : starIcon(isPrimary ? "#ff5a52" : "#ffa374", isPrimary ? 15 : 12);
       L.marker([r.lat, r.lon], { icon })
-        .bindPopup(() => `
-          <div class="pop-title">${r.id} · ${r.unit}</div>
-          <div class="pop-mono">${r.utc.replace("T", " ").replace(":00Z", "Z")} · ${fmtCoord(r.lat, r.lon)}</div>
-          <div>${r.items}</div>
-          <div class="pop-mono">${r.depth_m > 0 ? `GMRT ~${fmtNum(r.depth_m, 0)} m · ` : ""}${r.source}</div>
-        `)
+        .bindPopup(() => {
+          const loc = state.lang === "es" && RECOVERY_ES[r.id] ? RECOVERY_ES[r.id] : null;
+          const unitTxt = loc ? loc.unit : r.unit;
+          const itemsTxt = loc ? loc.items : r.items;
+          const srcTxt = loc ? loc.source : r.source;
+          return `
+            <div class="pop-title">${r.id} · ${unitTxt}</div>
+            <div class="pop-mono">${r.utc.replace("T", " ").replace(":00Z", "Z")} · ${fmtCoord(r.lat, r.lon)}</div>
+            <div>${itemsTxt}</div>
+            <div class="pop-mono">${r.depth_m > 0 ? `GMRT ~${fmtNum(r.depth_m, 0)} m · ` : ""}${srcTxt}</div>
+          `;
+        })
         .addTo(gRec);
     }
     state.layers.recoveries = gRec;
@@ -797,10 +909,15 @@
       })
         .bindPopup(() => {
           const confTxt = SAR_CONF_LABELS[state.lang][w.sar_confounder] || w.sar_confounder;
+          const loc = state.lang === "es" && WITNESS_ES[w.id] ? WITNESS_ES[w.id] : null;
+          const wName = loc ? loc.witness : w.witness;
+          const wLoc = loc ? loc.location : w.location;
+          const wNotes = loc ? loc.notes : w.notes;
+          const timeLbl = WITNESS_TIME_LABELS[state.lang][w.reported_local_time] || w.reported_local_time;
           return `
-            <div class="pop-title">${w.witness}</div>
-            <div class="pop-mono">${w.location} · ${w.reported_local_time} (${w.tz_local})</div>
-            <div>${w.notes}</div>
+            <div class="pop-title">${wName}</div>
+            <div class="pop-mono">${wLoc} · ${timeLbl} (${w.tz_local})</div>
+            <div>${wNotes}</div>
             <div class="pop-mono" style="margin-top:4px;">${state.lang === "es" ? "Confusor SAR (10–11 a.m.):" : "SAR confounder (10–11 a.m.):"} ${confTxt}</div>
           `;
         })
@@ -993,78 +1110,6 @@
     refreshPlayButton();
   }
 
-  // ---- KML (strictly XML-escaped!) / GEOJSON EXPORTS ----
-  function triggerDownload(filename, mime, text) {
-    const blob = new Blob([text], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function exportPriorityGeoJSON() {
-    const features = state.data.priority_boxes.slice(0, 3).map((b) => ({
-      type: "Feature",
-      properties: {
-        box_id: b.box_id,
-        label: b.label,
-        posterior_mass_pct: b.posterior_mass_pct,
-        unscanned_area_km2: b.unscanned_area_km2,
-        depth_median_m: b.depth_median_m,
-        pct_over_200m_depth: b.pct_over_200m_depth,
-        peak_lat: b.peak_lat,
-        peak_lon: b.peak_lon,
-        required_asset_class: b.required_asset_class,
-      },
-      geometry: {
-        type: "Polygon",
-        coordinates: [[
-          [b.lon_min, b.lat_min],
-          [b.lon_max, b.lat_min],
-          [b.lon_max, b.lat_max],
-          [b.lon_min, b.lat_max],
-          [b.lon_min, b.lat_min],
-        ]],
-      },
-    }));
-    const fc = { type: "FeatureCollection", name: "TC48_Priority_Corridors_P1_P3", features };
-    triggerDownload("tc48-priority-corridors-P1-P3.geojson", "application/geo+json", JSON.stringify(fc, null, 2));
-  }
-
-  function exportPriorityKML() {
-    const placemarks = state.data.priority_boxes.slice(0, 3).map((b) => {
-      const bid = b.box_id.split("_")[0];
-      const coords = [
-        `${b.lon_min},${b.lat_min},0`,
-        `${b.lon_max},${b.lat_min},0`,
-        `${b.lon_max},${b.lat_max},0`,
-        `${b.lon_min},${b.lat_max},0`,
-        `${b.lon_min},${b.lat_min},0`,
-      ].join(" ");
-      const nameXml = escapeXml(`${bid} (${b.posterior_mass_pct.toFixed(2)}%)`);
-      const descXml = escapeXml(
-        `${b.label} | Median depth: ${Math.round(b.depth_median_m)} m | Area: ${Math.round(b.unscanned_area_km2)} km2 | Asset: ${b.required_asset_class}`
-      );
-      return `    <Placemark>
-      <name>${nameXml}</name>
-      <description>${descXml}</description>
-      <Polygon><outerBoundaryIs><LinearRing><coordinates>${coords}</coordinates></LinearRing></outerBoundaryIs></Polygon>
-    </Placemark>`;
-    }).join("\n");
-    const kml = `<?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2">
-  <Document>
-    <name>TC-48 (1965) Unscanned Priority Corridors P1-P3</name>
-${placemarks}
-  </Document>
-</kml>`;
-    triggerDownload("tc48-priority-corridors-P1-P3.kml", "application/vnd.google-earth.kml+xml", kml);
-  }
-
   // ---- TIMELINE ----
   const CONFLICT_LABELS = {
     es: {
@@ -1100,14 +1145,16 @@ ${placemarks}
         ? `<span class="tag tag-conflict">${CONFLICT_LABELS[state.lang][ev.conflict_flag] || ev.conflict_flag}</span>`
         : "";
       const summaryTxt = state.lang === "es" ? (TIMELINE_ES[ev.utc] || ev.summary) : ev.summary;
+      const stationTxt = state.lang === "es" ? (TIMELINE_STATION_ES[ev.station] || ev.station) : ev.station;
+      const sourceTxt = state.lang === "es" ? (TIMELINE_SOURCE_ES[ev.primary_source] || ev.primary_source) : ev.primary_source;
       return `
         <article class="tl-item ${cls}">
           <div class="tl-time">${tVal}<small>${delta}</small></div>
           <div class="tl-body">
-            <h4>${ev.station}</h4>
+            <h4>${stationTxt}</h4>
             <p>${summaryTxt}</p>
             <div class="tl-meta">
-              <span class="tag">${ev.primary_source}</span>
+              <span class="tag">${sourceTxt}</span>
               ${ev.alt_ft > 0 ? `<span class="tag">${fmtNum(ev.alt_ft, 0)} ft</span>` : ""}
               ${cLabel}
             </div>
@@ -1141,7 +1188,9 @@ ${placemarks}
     const d0 = ep.d_start_emergency_nm;
     const dImpactLo = d0 + (ep.alt_start_ft / ep.sink_2eng_hi_fpm) * (ep.gs_2eng_kt / 60);
     const dImpactHi = d0 + (ep.alt_start_ft / ep.sink_2eng_lo_fpm) * (ep.gs_2eng_kt / 60);
-    const dImpactMid = 0.5 * (dImpactLo + dImpactHi);
+    // Arithmetic mean sink matching Plate 02 (analysis/figures.py: 0.5*(alt_lo + alt_hi))
+    const sinkMid = 0.5 * (ep.sink_2eng_lo_fpm + ep.sink_2eng_hi_fpm);
+    const dImpactMid = d0 + (ep.alt_start_ft / sinkMid) * (ep.gs_2eng_kt / 60);
     const conePath = `M ${sx(d0).toFixed(1)} ${sy(ep.alt_start_ft).toFixed(1)} L ${sx(dImpactHi).toFixed(1)} ${sy(0).toFixed(1)} L ${sx(dImpactLo).toFixed(1)} ${sy(0).toFixed(1)} Z`;
 
     let grid = "";
@@ -1211,6 +1260,10 @@ ${placemarks}
       updateReadout(dNm);
     };
     hit.addEventListener("mousemove", (e) => handleMove(e.clientX));
+    hit.addEventListener("click", (e) => handleMove(e.clientX));
+    hit.addEventListener("touchstart", (e) => {
+      if (e.touches[0]) handleMove(e.touches[0].clientX);
+    }, { passive: true });
     hit.addEventListener("touchmove", (e) => {
       if (e.touches[0]) handleMove(e.touches[0].clientX);
     }, { passive: true });
@@ -1376,9 +1429,19 @@ ${placemarks}
 
     const fnEl = document.getElementById("exp-table-footnote");
     if (fnEl) {
-      fnEl.textContent = state.lang === "es"
-        ? `†La suma aritmética de polígonos georreferenciados es ${fmtNum(m.exp_georef_sum_ha, 1)} ha; descontando el solapamiento de 6,0 ha (5,99 ha) entre Exp. 1A y 1B, la unión WGS-84 exacta es ${fmtNum(m.exp_georef_union_ha, 1)} ha (sin doble conteo en la probabilidad). *El corredor graficado de Exp. 3 abarca 12.819 ha (2,14× las 6.000 ha barridas publicadas), por lo que sobrestima la cobertura efectiva.`
-        : `†Raw sum of georeferenced polygons is ${fmtNum(m.exp_georef_sum_ha, 1)} ha; removing the 6.0 ha (5.99 ha) Exp. 1A/1B overlap yields an exact WGS-84 union of ${fmtNum(m.exp_georef_union_ha, 1)} ha (no double-counting in posterior capture). *Exp. 3's drawn corridor spans 12,819 ha (2.14× the 6,000 ha reported scanned), making its effective coverage conservative.`;
+      if (!state.data.expeditions.length) {
+        fnEl.textContent = "";
+      } else {
+        const unionNote = state.lang === "es"
+          ? `†La suma aritmética de los polígonos mostrados es ${fmtNum(m.exp_georef_sum_ha, 1)} ha; la unión geodésica WGS-84 exacta es ${fmtNum(m.exp_georef_union_ha, 1)} ha (diferencia de ${fmtNum(m.exp_georef_diff_ha, 1)} ha por solapamiento interno Exp. 1A/1B y proyección, sin doble conteo en la probabilidad).`
+          : `†Raw sum of displayed polygons is ${fmtNum(m.exp_georef_sum_ha, 1)} ha; exact WGS-84 geodesic union is ${fmtNum(m.exp_georef_union_ha, 1)} ha (${fmtNum(m.exp_georef_diff_ha, 1)} ha difference from internal Exp. 1A/1B overlap & projection, with zero double-counting in posterior capture).`;
+        const exp3Note = m.exp3_published_ha > 0 && m.exp3_georef_ha > 0
+          ? (state.lang === "es"
+              ? ` *El corredor graficado de Exp. 3 abarca ${fmtNum(m.exp3_georef_ha, 0)} ha (${fmtNum(m.exp3_ratio, 2)}× las ${fmtNum(m.exp3_published_ha, 0)} ha barridas publicadas), por lo que sobrestima la cobertura efectiva.`
+              : ` *Exp. 3's drawn corridor spans ${fmtNum(m.exp3_georef_ha, 0)} ha (${fmtNum(m.exp3_ratio, 2)}× the ${fmtNum(m.exp3_published_ha, 0)} ha reported scanned), making its effective coverage conservative.`)
+          : "";
+        fnEl.textContent = unionNote + exp3Note;
+      }
     }
   }
 
@@ -1451,11 +1514,13 @@ ${placemarks}
   function renderControlsAndCopy() {
     const t = I18N[state.lang];
     document.documentElement.lang = state.lang;
+    document.title = t.page_title;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
       if (t[k] !== undefined) el.innerHTML = t[k];
     });
+    if (state.mapOffline) renderMapOfflineFallback();
 
     // Dynamic land bullets reading flight_outcomes & sensitivity S7 live from JSON!
     const landBullets = document.querySelector("[data-i18n-list='land_bullets']");
@@ -1478,7 +1543,17 @@ ${placemarks}
 
     const m = state.data.meta;
     document.getElementById("kpi-m5").textContent = `${fmtNum(m.mike5_offset_km, 1)} km`;
+    document.getElementById("kpi-m5-sub").textContent = state.lang === "es"
+      ? `${fmtNum(m.mike5_offset_nm, 2)} MN al SE en cartas FLIP 1965 vs. Panorama 1968`
+      : `${fmtNum(m.mike5_offset_nm, 2)} NM SE on 1965 FLIP charts vs. 1968 Panorama`;
     document.getElementById("kpi-missed").textContent = `${fmtNum(m.total_missed_pct, 1)}%`;
+    document.getElementById("kpi-missed-sub").textContent = state.data.expeditions.length
+      ? (state.lang === "es"
+          ? `El ${fmtNum(m.exp_pct_lt200m, 0)}% de 2015–2018 operó en plataforma <200 m`
+          : `${fmtNum(m.exp_pct_lt200m, 0)}% of 2015–2018 sonar stayed on <200 m shelf`)
+      : (state.lang === "es"
+          ? "Sin polígonos de sonar cargados en este corte"
+          : "No sonar polygons loaded in this bundle");
     document.getElementById("kpi-deep").textContent = `${fmtNum(m.deep_gt200m_pct, 1)}%`;
     document.getElementById("kpi-top3").textContent = `${fmtNum(m.top3_priority_pct, 1)}%`;
 
@@ -1597,9 +1672,6 @@ ${placemarks}
       applyPreset("land");
       document.getElementById("mapa").scrollIntoView({ behavior: "smooth" });
     });
-
-    document.getElementById("btn-dl-kml").addEventListener("click", exportPriorityKML);
-    document.getElementById("btn-dl-geojson").addEventListener("click", exportPriorityGeoJSON);
   }
 
   async function boot() {

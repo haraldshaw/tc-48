@@ -63,12 +63,12 @@
           <article class="kpi-card">
             <span class="kpi-value" id="kpi-m5">—</span>
             <span class="kpi-label" data-i18n="kpi_m5_label">Error histórico en MIKE 5</span>
-            <span class="kpi-sub" data-i18n="kpi_m5_sub">38,07 MN al SE en cartas FLIP 1965 vs. Panorama 1968</span>
+            <span class="kpi-sub" id="kpi-m5-sub">—</span>
           </article>
           <article class="kpi-card">
             <span class="kpi-value" id="kpi-missed">—</span>
             <span class="kpi-label" data-i18n="kpi_missed_label">Probabilidad marítima sin sonar</span>
-            <span class="kpi-sub" data-i18n="kpi_missed_sub">El 97% de 2015–2018 operó en plataforma &lt;200 m</span>
+            <span class="kpi-sub" id="kpi-missed-sub">—</span>
           </article>
           <article class="kpi-card">
             <span class="kpi-value" id="kpi-deep">—</span>
@@ -93,8 +93,8 @@
             <h2 class="section-title" data-i18n="map_title">Explorá el corredor Caribe–Talamanca capa por capa</h2>
           </div>
           <div class="export-actions">
-            <button type="button" class="btn-outline" id="btn-dl-kml" data-i18n="btn_kml">Descargar P1–P3 (.kml)</button>
-            <button type="button" class="btn-outline" id="btn-dl-geojson" data-i18n="btn_geojson">Descargar (.geojson)</button>
+            <a class="btn-outline" id="btn-dl-kml" href="data/tc48-priority-corridors-P1-P3.kml" download="tc48-priority-corridors-P1-P3.kml" data-i18n="btn_kml">Descargar P1–P3 (.kml)</a>
+            <a class="btn-outline" id="btn-dl-geojson" href="data/tc48-priority-corridors-P1-P3.geojson" download="tc48-priority-corridors-P1-P3.geojson" data-i18n="btn_geojson">Descargar (.geojson)</a>
           </div>
         </div>
 
@@ -175,7 +175,7 @@
 
           <!-- Bottom-left Live Cursor/Tap Inspector HUD -->
           <div class="inspector-hud" id="inspector-hud">
-            <div class="hud-title" data-i18n="hud_hint">Mové el cursor o tocá el mapa para inspeccionar profundidad GMRT y desvío</div>
+            <div class="hud-title" data-i18n="hud_hint">Mové el cursor o tocá el mapa para inspeccionar profundidad (~2,2 km GMRT/ETOPO) y desvío</div>
             <div class="hud-grid" id="hud-grid"></div>
           </div>
         </div>

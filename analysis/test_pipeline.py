@@ -27,8 +27,8 @@ from analysis.fetch import DOCS_DATA, FIGURES, RESULTS, ROOT, SOURCES, UpstreamD
 from analysis.kinematics import mike5_audit, simulate_c54_trajectories, summarize_flight_outcomes
 from analysis.synthesis import build_bayesian_synthesis
 from analysis.terrain import load_etopo, load_gmrt, load_land_geometry
-from analysis.weather import load_era5, load_ncep_upper_air, summarize_nov3_weather
-from analysis.web_export import export_web_bundle, format_priority_kml
+from analysis.weather import load_era5, load_ncep_upper_air
+from analysis.web_export import export_web_bundle, format_priority_geojson, format_priority_kml
 
 
 def test_manifest_verifies_cached_files_fail_closed():
@@ -271,6 +271,10 @@ def test_web_bundle_exists_and_matches_verified_tables():
     assert abs(bundle["meta"]["total_captured_pct"] - cap_cov) < 0.02
     assert abs(bundle["meta"]["top3_priority_pct"] - top3) < 0.02
     assert bundle["meta"]["exp_georef_union_ha"] < bundle["meta"]["exp_georef_sum_ha"]
+    assert abs(
+        (bundle["meta"]["exp_georef_sum_ha"] - bundle["meta"]["exp_georef_diff_ha"])
+        - bundle["meta"]["exp_georef_union_ha"]
+    ) < 0.05
     assert len(bundle["drifters_2017"]) == 3
     assert len(bundle["expeditions"]) == 4
     assert len(bundle["priority_boxes"]) == len(prio)
@@ -292,18 +296,64 @@ def test_web_bundle_exists_and_matches_verified_tables():
     assert any(0 < v < 100 for v in scan_vals), "Expected fractional scanned cells in inspector_grid"
     assert abs(sum(b["pct"] for b in bundle["depth_histogram"]) - 100.0) < 0.15
 
-    # Regression test: KML generated from P1-P3 (which contain '&' and '<200 m') MUST parse as valid XML!
-    kml_text = format_priority_kml(bundle["priority_boxes"])
-    root_xml = ET.fromstring(kml_text)
-    placemarks = root_xml.findall(".//{http://www.opengis.net/kml/2.2}Placemark")
+    # Validate actual shipped KML 2.2 artifact (P1-P3 contain '&' and '<200 m' and MUST parse as strict XML)
+    kml_path = DOCS_DATA / "tc48-priority-corridors-P1-P3.kml"
+    assert kml_path.exists() and kml_path.stat().st_size > 500
+    root_xml = ET.fromstring(kml_path.read_text(encoding="utf-8"))
+    ns = "{http://www.opengis.net/kml/2.2}"
+    placemarks = root_xml.findall(f".//{ns}Placemark")
     assert len(placemarks) == 3
-    # Ensure docs/app.js defines and invokes escapeXml inside exportPriorityKML
-    app_js = (docs / "app.js").read_text(encoding="utf-8")
-    assert "function escapeXml(" in app_js and "escapeXml(" in app_js
+    for pm, csv_row in zip(placemarks, prio.iloc[:3].itertuples()):
+        bid = str(csv_row.box_id).split("_")[0]
+        assert bid in (pm.findtext(f"{ns}name") or "")
+        coords_tokens = (pm.findtext(f".//{ns}coordinates") or "").strip().split()
+        assert len(coords_tokens) == 5 and coords_tokens[0] == coords_tokens[-1]
+
+    # Validate actual shipped GeoJSON FeatureCollection artifact (ring closure, coords, properties)
+    gj_path = DOCS_DATA / "tc48-priority-corridors-P1-P3.geojson"
+    assert gj_path.exists() and gj_path.stat().st_size > 500
+    gj = json.loads(gj_path.read_text(encoding="utf-8"))
+    assert gj["type"] == "FeatureCollection" and len(gj["features"]) == 3
+    for feat, csv_row in zip(gj["features"], prio.iloc[:3].itertuples()):
+        assert feat["type"] == "Feature" and feat["geometry"]["type"] == "Polygon"
+        ring = feat["geometry"]["coordinates"][0]
+        assert len(ring) == 5 and ring[0] == ring[-1]
+        assert ring[0] == [float(csv_row.lon_min), float(csv_row.lat_min)]
+        assert ring[2] == [float(csv_row.lon_max), float(csv_row.lat_max)]
+        assert feat["properties"]["box_id"] == csv_row.box_id
+        assert abs(feat["properties"]["posterior_mass_pct"] - float(csv_row.posterior_mass_pct)) < 0.01
+
+    # Verify docs/index.html directly links both pipeline-generated artifacts
+    index_html = (docs / "index.html").read_text(encoding="utf-8")
+    assert 'href="data/tc48-priority-corridors-P1-P3.kml"' in index_html
+    assert 'href="data/tc48-priority-corridors-P1-P3.geojson"' in index_html
+
+    # Edge-case regression: XML metachars + None/NaN depths + empty list must NOT crash KML/GeoJSON export
+    edge_box = {
+        "box_id": "P9_Edge",
+        "label": "A & B <200 m> \"quoted\" 'tag'",
+        "lat_min": 9.1,
+        "lat_max": 9.2,
+        "lon_min": -82.1,
+        "lon_max": -82.0,
+        "posterior_mass_pct": 1.25,
+        "unscanned_area_km2": None,
+        "depth_median_m": None,
+        "pct_over_200m_depth": float("nan"),
+        "peak_lat": None,
+        "peak_lon": None,
+        "required_asset_class": "AUV <200 m & >50 m",
+    }
+    edge_kml = ET.fromstring(format_priority_kml([edge_box]))
+    assert "N/A" in (edge_kml.findtext(f".//{ns}description") or "")
+    edge_gj = json.loads(format_priority_geojson([edge_box]))
+    assert edge_gj["features"][0]["properties"]["depth_median_m"] is None
+    assert ET.fromstring(format_priority_kml([])).findall(f".//{ns}Placemark") == []
+    assert json.loads(format_priority_geojson([]))["features"] == []
 
 
 def test_export_web_bundle_executes_cleanly_including_empty_boxes(tmp_path: Path):
-    """Directly exercise analysis/web_export.py into tmp_path with normal and empty boxes=[]."""
+    """Directly exercise analysis/web_export.py into tmp_path with empty boxes=[]."""
     era5 = load_era5()
     ncep = load_ncep_upper_air()
     etopo = load_etopo()
@@ -314,7 +364,6 @@ def test_export_web_bundle_executes_cleanly_including_empty_boxes(tmp_path: Path
     boxes, _ = load_expedition_boxes()
 
     mike_df = mike5_audit()
-    wx_df = summarize_nov3_weather(era5, ncep)
     ds = summarize_drifter_dataset(df6, df1)
     bench = benchmark_drifters(df6, df1)
     fl = simulate_c54_trajectories(ncep, era5, etopo, n_per_branch=40, seed=19)
@@ -325,9 +374,6 @@ def test_export_web_bundle_executes_cleanly_including_empty_boxes(tmp_path: Path
 
     out_empty = export_web_bundle(
         mike_df=mike_df,
-        wx_df=wx_df,
-        era5=era5,
-        ncep=ncep,
         drifter_summary=ds,
         bench_df=bench,
         df1=df1,
@@ -346,3 +392,5 @@ def test_export_web_bundle_executes_cleanly_including_empty_boxes(tmp_path: Path
     assert data["meta"]["total_captured_pct"] == 0.0
     assert data["expeditions"] == []
     assert (tmp_path / "overlay_S7.png").exists()
+    assert ET.fromstring((tmp_path / "tc48-priority-corridors-P1-P3.kml").read_text(encoding="utf-8")) is not None
+    assert json.loads((tmp_path / "tc48-priority-corridors-P1-P3.geojson").read_text(encoding="utf-8"))["type"] == "FeatureCollection"

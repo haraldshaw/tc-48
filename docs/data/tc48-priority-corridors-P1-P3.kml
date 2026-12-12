@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>TC-48 (1965) Unscanned Priority Corridors P1-P3</name>
+    <Placemark>
+      <name>P1 (50.59%)</name>
+      <description>Corridor P1: Unscanned Mike Route Slope &amp; Basin (Off Sixaola–Bocas / A1) | Median depth: 1343 m | Area: 2861 km2 | Asset: Deep-tow SSS / 2,000 m AUV (HUGIN / REMUS 6000)</description>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-82.6,9.48,0 -82.06,9.48,0 -82.06,9.96,0 -82.6,9.96,0 -82.6,9.48,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>P2 (21.01%)</name>
+      <description>Corridor P2: Unscanned Slope &amp; Gap (Off Limón–Cahuita–Puerto Viejo–Manzanillo) | Median depth: 484 m | Area: 1267 km2 | Asset: Mid-depth AUV (200–1,400 m) + Shallow Gap SSS (&lt;200 m)</description>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-83.0,9.6,0 -82.6,9.6,0 -82.6,10.04,0 -83.0,10.04,0 -83.0,9.6,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>P3 (16.09%)</name>
+      <description>Corridor P3: Unscanned Mike Route Mid-Corridor (Bocas–Escudo / A0) | Median depth: 1757 m | Area: 3415 km2 | Asset: Deep-tow SSS / 2,500 m AUV</description>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-82.06,9.24,0 -81.5,9.24,0 -81.5,9.74,0 -82.06,9.74,0 -82.06,9.24,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+  </Document>
+</kml>

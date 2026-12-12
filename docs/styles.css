@@ -342,6 +342,9 @@ section[id] {
 }
 
 .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   background: var(--paper-card);
   color: var(--ink);
   border: 1px solid #b6c4c0;
