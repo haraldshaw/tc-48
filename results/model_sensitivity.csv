@@ -1,0 +1,8 @@
+scenario,centroid_lat,centroid_lon,dist_from_limon_nm,dist_from_real_m5_nm,mean_depth_or_elev_m,sea_mass_pct,land_mass_pct,captured_by_2015_2018_sonar_pct,missed_by_2015_2018_sonar_pct,deep_water_gt200m_pct,notes
+S1_Baseline_Joint (20% Early + 55% 2-Eng + 25% 3-Eng + 1965 Drift + Radio),9.6698,-82.3790,41.7969,85.2353,941.3081,100.0000,0.0000,6.4492,93.5508,78.9674,
+S2_TwoEngine_Protti_Only (1965 MaeWest Drift + Radio),9.7033,-82.4646,36.3498,90.6690,876.4814,100.0000,0.0000,7.1146,92.8854,79.1094,All-flight sea impact: 77.95% (excl. Limón arrivals: 79.3%)
+S3_ThreeEngine_Protti_Only (1965 MaeWest Drift + Radio),9.8031,-82.6753,22.5180,104.3561,593.4620,100.0000,0.0000,11.8767,88.1233,60.6536,All-flight sea impact: 36.85% (excl. Limón arrivals: 44.2%)
+"S4_Early_Albrook_RadarLoss (1965 Drift, No 13:05Z Radio)",9.4304,-81.8085,78.5064,48.9410,1351.7409,100.0000,0.0000,0.1036,99.8964,90.4497,All-flight sea impact: 99.65% (excl. Limón arrivals: 99.7%)
+"S5_Drogued_10m_Drift_Control (No Windage, Baseline Flight)",9.6654,-82.3578,43.0523,83.9543,968.1364,100.0000,0.0000,6.3868,93.6132,79.2680,
+S6_Aerodynamics_Only_No_Drift_Prior (Sea+Land Unconditioned),9.6462,-82.4703,37.6126,90.0816,705.9199,73.3242,26.6758,4.5352,95.4648,56.6149,
+S7_Land_Only_Sensitivity (Assuming 0% Sea-Recovery Authenticity),9.6242,-82.8789,21.6613,113.4451,321.1463,0.0000,100.0000,0.0000,100.0000,0.0000,

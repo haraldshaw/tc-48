@@ -1,0 +1,13 @@
+candidate_zone,zone_type,regime,start_lat,start_lon,stranded_pct,floating_pct,in_nov8_recovery_belt_pct,within_25nm_dodge_log_pct,floating_median_nov8_lat,floating_median_nov8_lon,floating_dist_to_pereyra_km,floating_dist_to_vest_km
+Exp4_Limon_Cahuita_Shelf,Scanned shallow shelf (<100 m),MaeWest_1965,9.9100,-82.9000,71.7500,28.2500,10.1667,12.5833,9.4709,-80.4305,31.8681,30.1939
+Exp4_Limon_Cahuita_Shelf,Scanned shallow shelf (<100 m),Drogued_10m,9.9100,-82.9000,60.5833,39.4167,11.2500,11.8333,9.4925,-80.7928,41.2162,68.9148
+Exp1_Cahuita_Shelf,Scanned shallow shelf (<100 m),MaeWest_1965,9.8100,-82.8300,80.7500,19.2500,7.2500,9.0000,9.5325,-80.4014,39.3920,31.0190
+Exp1_Cahuita_Shelf,Scanned shallow shelf (<100 m),Drogued_10m,9.8100,-82.8300,69.9167,30.0833,9.0000,9.6667,9.4688,-80.7014,33.2599,58.5488
+Exp2_3_Sixaola_Bocas_Shelf,Scanned shallow shelf (<120 m),MaeWest_1965,9.5300,-82.4600,86.1667,13.8333,4.7500,5.8333,9.6041,-80.1347,63.2220,27.6390
+Exp2_3_Sixaola_Bocas_Shelf,Scanned shallow shelf (<120 m),Drogued_10m,9.5300,-82.4600,74.8333,25.1667,8.7500,9.6667,9.5093,-80.4593,34.7433,34.9269
+Corridor_A_MikeRoute_Off_Sixaola_Bocas,Unscanned slope/deep (400-1500 m) near A1,MaeWest_1965,9.7500,-82.3500,52.5000,47.5000,12.0833,14.5833,9.7634,-80.1109,78.0621,45.4363
+Corridor_A_MikeRoute_Off_Sixaola_Bocas,Unscanned slope/deep (400-1500 m) near A1,Drogued_10m,9.7500,-82.3500,34.7500,65.2500,17.4167,20.9167,9.6956,-80.4687,54.6316,48.9513
+Corridor_B_MikeRoute_Bocas_Escudo,Unscanned deep (800-1800 m) near A0,MaeWest_1965,9.5200,-81.8500,53.3333,46.6667,6.2500,9.0833,9.9519,-79.7686,118.8360,79.6801
+Corridor_B_MikeRoute_Bocas_Escudo,Unscanned deep (800-1800 m) near A0,Drogued_10m,9.5200,-81.8500,30.2500,69.7500,13.7500,17.5000,9.8941,-80.0893,91.1673,60.0911
+Corridor_C_Mike5_Radar_Loss,Unscanned deep (1000-2000 m) near 110 NM TBG,MaeWest_1965,9.3500,-81.3000,50.1667,49.8333,1.5833,3.6667,10.1021,-79.3523,164.4782,122.5455
+Corridor_C_Mike5_Radar_Loss,Unscanned deep (1000-2000 m) near 110 NM TBG,Drogued_10m,9.3500,-81.3000,32.3333,67.6667,4.8333,7.3333,10.1271,-79.6197,144.0514,104.9275

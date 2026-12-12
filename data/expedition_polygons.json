@@ -1,0 +1,1354 @@
+{
+  "metadata": {
+    "source_image": "expedition-4-map.jpg (pixel-identical basemap with expedition-1-map.jpg and expedition-3-map.jpg; 1517 x 1255 px)",
+    "crs": "WGS84 (EPSG:4326), local ENU tangent plane centered at (9.65\u00b0N, 82.65\u00b0W) for projection fit; exact WGS84 authalic equal-area for polygon areas; Vincenty WGS84 ellipsoid for geodesics",
+    "primary_model": "8-DOF Projective Homography (pixel -> ENU meters -> WGS84)",
+    "comparison_model": "6-DOF 2D Affine (pixel -> ENU meters -> WGS84)",
+    "gcp_count": 16,
+    "rms_reprojection_error_homography_m": 113.2,
+    "loo_cv_rms_homography_m": 154.4,
+    "rms_reprojection_error_affine_m": 129.9,
+    "loo_cv_rms_affine_m": 160.8,
+    "center_pixel_scale_m_per_px": {
+      "dx": 73.53,
+      "dy": 73.71
+    },
+    "north_arrow_rotation_cw_from_up_deg": {
+      "model_derived": 4.87,
+      "measured_from_arrow_graphic": 4.6
+    },
+    "scale_bar_check": {
+      "pixels": 211.5,
+      "labeled_length": "10 statute miles (16,093.4 m)",
+      "calibrated_length_m": 15666.6,
+      "discrepancy_pct": -2.65,
+      "note": "Consistent ~3% Google Earth bottom-right scale bar offset confirmed across both expedition-4-map.jpg (211.5 px) and zoomed expedition-2-map.jpg (316 px)"
+    }
+  },
+  "gcps": [
+    {
+      "id": "Parque_Vargas_NE_Tip",
+      "pixel_uv": [
+        200.5,
+        73.5
+      ],
+      "wgs84_lonlat": [
+        -83.025122,
+        10.001152
+      ],
+      "source": "OSM coastline NE tip of Puerto Limon headland",
+      "homography_residual_m": 10.5,
+      "homography_loo_cv_m": 15.9,
+      "affine_residual_m": 46.8,
+      "affine_loo_cv_m": 64.4
+    },
+    {
+      "id": "Isla_Uvita_Centroid",
+      "pixel_uv": [
+        219.5,
+        85.0
+      ],
+      "wgs84_lonlat": [
+        -83.011738,
+        9.994578
+      ],
+      "source": "OSM way/1306303525 coastline centroid",
+      "homography_residual_m": 7.3,
+      "homography_loo_cv_m": 11.2,
+      "affine_residual_m": 50.8,
+      "affine_loo_cv_m": 69.5
+    },
+    {
+      "id": "MRLM_Limon_Airport",
+      "pixel_uv": [
+        199.5,
+        139.0
+      ],
+      "wgs84_lonlat": [
+        -83.022016,
+        9.957919
+      ],
+      "source": "OSM way/55455140 runway 15/33 midpoint",
+      "homography_residual_m": 21.5,
+      "homography_loo_cv_m": 28.8,
+      "affine_residual_m": 39.9,
+      "affine_loo_cv_m": 50.9
+    },
+    {
+      "id": "Pandora_Airstrip",
+      "pixel_uv": [
+        226.0,
+        483.5
+      ],
+      "wgs84_lonlat": [
+        -82.983396,
+        9.732219
+      ],
+      "source": "OSM way/320309824 runway midpoint",
+      "homography_residual_m": 168.1,
+      "homography_loo_cv_m": 215.8,
+      "affine_residual_m": 199.5,
+      "affine_loo_cv_m": 250.8
+    },
+    {
+      "id": "Punta_Cahuita_N_Tip",
+      "pixel_uv": [
+        481.0,
+        476.5
+      ],
+      "wgs84_lonlat": [
+        -82.815951,
+        9.749963
+      ],
+      "source": "OSM coastline N cape tip",
+      "homography_residual_m": 78.4,
+      "homography_loo_cv_m": 86.2,
+      "affine_residual_m": 90.6,
+      "affine_loo_cv_m": 98.4
+    },
+    {
+      "id": "Punta_Cahuita_E_Tip",
+      "pixel_uv": [
+        492.0,
+        487.5
+      ],
+      "wgs84_lonlat": [
+        -82.808907,
+        9.744614
+      ],
+      "source": "OSM coastline E cape tip",
+      "homography_residual_m": 159.8,
+      "homography_loo_cv_m": 185.7,
+      "affine_residual_m": 218.1,
+      "affine_loo_cv_m": 236.2
+    },
+    {
+      "id": "Puerto_Viejo_N_Point",
+      "pixel_uv": [
+        568.0,
+        620.0
+      ],
+      "wgs84_lonlat": [
+        -82.749039,
+        9.659675
+      ],
+      "source": "OSM coastline Puerto Viejo headland N tip",
+      "homography_residual_m": 91.4,
+      "homography_loo_cv_m": 104.3,
+      "affine_residual_m": 43.8,
+      "affine_loo_cv_m": 46.9
+    },
+    {
+      "id": "Punta_Uva_N_Tip",
+      "pixel_uv": [
+        659.5,
+        651.5
+      ],
+      "wgs84_lonlat": [
+        -82.686117,
+        9.644005
+      ],
+      "source": "OSM coastline Punta Uva rocky tip",
+      "homography_residual_m": 96.3,
+      "homography_loo_cv_m": 113.6,
+      "affine_residual_m": 27.6,
+      "affine_loo_cv_m": 29.5
+    },
+    {
+      "id": "Punta_Mona_E_Tip",
+      "pixel_uv": [
+        763.0,
+        680.0
+      ],
+      "wgs84_lonlat": [
+        -82.615432,
+        9.631275
+      ],
+      "source": "OSM coastline Punta Mona E rocky islet/tip",
+      "homography_residual_m": 73.2,
+      "homography_loo_cv_m": 91.1,
+      "affine_residual_m": 22.5,
+      "affine_loo_cv_m": 24.5
+    },
+    {
+      "id": "Rio_Sixaola_Mouth",
+      "pixel_uv": [
+        831.5,
+        773.5
+      ],
+      "wgs84_lonlat": [
+        -82.564914,
+        9.572428
+      ],
+      "source": "OSM CR-PA border/coastline river mouth",
+      "homography_residual_m": 96.1,
+      "homography_loo_cv_m": 108.8,
+      "affine_residual_m": 73.4,
+      "affine_loo_cv_m": 80.1
+    },
+    {
+      "id": "MRSX_Sixaola_Airport",
+      "pixel_uv": [
+        725.5,
+        868.5
+      ],
+      "wgs84_lonlat": [
+        -82.63139,
+        9.503857
+      ],
+      "source": "OSM way/96912300 runway 09/27 midpoint",
+      "homography_residual_m": 123.7,
+      "homography_loo_cv_m": 161.3,
+      "affine_residual_m": 168.6,
+      "affine_loo_cv_m": 191.8
+    },
+    {
+      "id": "Amubri_Airstrip",
+      "pixel_uv": [
+        247.0,
+        801.5
+      ],
+      "wgs84_lonlat": [
+        -82.95293,
+        9.521998
+      ],
+      "source": "OSM way/302014071 runway 03/21 midpoint",
+      "homography_residual_m": 44.4,
+      "homography_loo_cv_m": 159.9,
+      "affine_residual_m": 21.1,
+      "affine_loo_cv_m": 56.8
+    },
+    {
+      "id": "MPSS_Finca67_Airport",
+      "pixel_uv": [
+        912.5,
+        990.5
+      ],
+      "wgs84_lonlat": [
+        -82.497738,
+        9.434218
+      ],
+      "source": "OSM way/193664084 runway midpoint",
+      "homography_residual_m": 114.2,
+      "homography_loo_cv_m": 144.3,
+      "affine_residual_m": 83.1,
+      "affine_loo_cv_m": 96.5
+    },
+    {
+      "id": "Punta_Soropta_N_Tip",
+      "pixel_uv": [
+        1131.0,
+        1009.0
+      ],
+      "wgs84_lonlat": [
+        -82.352592,
+        9.434653
+      ],
+      "source": "OSM coastline spit N tip west of Boca del Drago",
+      "homography_residual_m": 217.8,
+      "homography_loo_cv_m": 272.2,
+      "affine_residual_m": 187.9,
+      "affine_loo_cv_m": 230.8
+    },
+    {
+      "id": "Swan_Cay_Centroid",
+      "pixel_uv": [
+        1209.0,
+        986.0
+      ],
+      "wgs84_lonlat": [
+        -82.299693,
+        9.45377
+      ],
+      "source": "OSM coastline Isla Pajaros / Swan Cay centroid",
+      "homography_residual_m": 119.7,
+      "homography_loo_cv_m": 171.1,
+      "affine_residual_m": 152.3,
+      "affine_loo_cv_m": 204.0
+    },
+    {
+      "id": "MPBO_Bocas_Airport",
+      "pixel_uv": [
+        1267.5,
+        1157.0
+      ],
+      "wgs84_lonlat": [
+        -82.250947,
+        9.340844
+      ],
+      "source": "OSM way/876477599 runway 09/27 midpoint",
+      "homography_residual_m": 142.3,
+      "homography_loo_cv_m": 268.9,
+      "affine_residual_m": 255.5,
+      "affine_loo_cv_m": 345.6
+    }
+  ],
+  "homography_px_to_enu_matrix": [
+    [
+      72.9103188053,
+      6.2123568598,
+      -56144.1940864135
+    ],
+    [
+      6.2123143064,
+      -73.1044109564,
+      42941.2248705531
+    ],
+    [
+      -5.6953e-06,
+      -4.884e-07,
+      1.0
+    ]
+  ],
+  "enu_origin_wgs84_lonlat": [
+    -82.65,
+    9.65
+  ],
+  "expeditions": {
+    "expedition_1": {
+      "year": 2015,
+      "color": "pink",
+      "hypothesis": "Cahuita witnesses (Playa Negra / Punta Cahuita)",
+      "published_area_ha": 6500,
+      "measured_total_area_homography_ha": 6699.7,
+      "measured_total_area_affine_ha": 6714.0,
+      "measured_total_area_km2": 67.0,
+      "area_ratio_measured_over_published": 1.031,
+      "sub_polygons": [
+        {
+          "name": "Expedition 1A (2015, Pink NW sub-box)",
+          "vertices_px": [
+            {
+              "u": 358.71,
+              "v": 358.46
+            },
+            {
+              "u": 402.51,
+              "v": 332.08
+            },
+            {
+              "u": 426.28,
+              "v": 372.58
+            },
+            {
+              "u": 381.53,
+              "v": 398.6
+            }
+          ],
+          "vertices_wgs84_lonlat": [
+            [
+              -82.903653,
+              9.821747
+            ],
+            [
+              -82.876042,
+              9.841752
+            ],
+            [
+              -82.857918,
+              9.816296
+            ],
+            [
+              -82.88619,
+              9.796476
+            ]
+          ],
+          "vertices_wgs84_latlon_aff": [
+            [
+              9.821623,
+              -82.903529
+            ],
+            [
+              9.841509,
+              -82.875768
+            ],
+            [
+              9.81602,
+              -82.857597
+            ],
+            [
+              9.796316,
+              -82.886013
+            ]
+          ],
+          "centroid_wgs84_lonlat": [
+            -82.880951,
+            9.819068
+          ],
+          "edge_fit_samples_and_rms_px": [
+            {
+              "samples": 31,
+              "rms_px": 0.269
+            },
+            {
+              "samples": 29,
+              "rms_px": 0.231
+            },
+            {
+              "samples": 31,
+              "rms_px": 0.503
+            },
+            {
+              "samples": 29,
+              "rms_px": 0.256
+            }
+          ],
+          "sides_geodesic": [
+            {
+              "length_km": 3.751,
+              "length_nm": 2.025,
+              "azimuth_deg_true": 53.85
+            },
+            {
+              "length_km": 3.447,
+              "length_nm": 1.861,
+              "azimuth_deg_true": 144.77
+            },
+            {
+              "length_km": 3.798,
+              "length_nm": 2.051,
+              "azimuth_deg_true": 234.75
+            },
+            {
+              "length_km": 3.389,
+              "length_nm": 1.83,
+              "azimuth_deg_true": 325.58
+            }
+          ],
+          "area_wgs84_homography_ha": 1289.8,
+          "area_wgs84_affine_ha": 1294.2,
+          "area_wgs84_homography_km2": 12.9,
+          "published_area_ha": null,
+          "area_ratio_measured_over_published": null,
+          "notes": "White-border centerline fit"
+        },
+        {
+          "name": "Expedition 1B (2015, Pink SE sub-box)",
+          "vertices_px": [
+            {
+              "u": 408.76,
+              "v": 382.19
+            },
+            {
+              "u": 497.25,
+              "v": 330.04
+            },
+            {
+              "u": 550.05,
+              "v": 401.21
+            },
+            {
+              "u": 473.51,
+              "v": 468.86
+            }
+          ],
+          "vertices_wgs84_lonlat": [
+            [
+              -82.869024,
+              9.808917
+            ],
+            [
+              -82.813119,
+              9.848583
+            ],
+            [
+              -82.773906,
+              9.804447
+            ],
+            [
+              -82.821003,
+              9.755209
+            ]
+          ],
+          "vertices_wgs84_latlon_aff": [
+            [
+              9.808688,
+              -82.868757
+            ],
+            [
+              9.848101,
+              -82.812597
+            ],
+            [
+              9.803906,
+              -82.773317
+            ],
+            [
+              9.754902,
+              -82.820612
+            ]
+          ],
+          "centroid_wgs84_lonlat": [
+            -82.819263,
+            9.804289
+          ],
+          "edge_fit_samples_and_rms_px": [
+            {
+              "samples": 76,
+              "rms_px": 0.365
+            },
+            {
+              "samples": 70,
+              "rms_px": 0.249
+            },
+            {
+              "samples": 79,
+              "rms_px": 0.258
+            },
+            {
+              "samples": 88,
+              "rms_px": 0.231
+            }
+          ],
+          "sides_geodesic": [
+            {
+              "length_km": 7.54,
+              "length_nm": 4.071,
+              "azimuth_deg_true": 54.41
+            },
+            {
+              "length_km": 6.507,
+              "length_nm": 3.513,
+              "azimuth_deg_true": 138.61
+            },
+            {
+              "length_km": 7.507,
+              "length_nm": 4.054,
+              "azimuth_deg_true": 223.5
+            },
+            {
+              "length_km": 7.94,
+              "length_nm": 4.287,
+              "azimuth_deg_true": 318.44
+            }
+          ],
+          "area_wgs84_homography_ha": 5409.9,
+          "area_wgs84_affine_ha": 5419.8,
+          "area_wgs84_homography_km2": 54.1,
+          "published_area_ha": null,
+          "area_ratio_measured_over_published": null,
+          "notes": "White-border centerline fit"
+        }
+      ],
+      "background_dark_red_sliver_note": "A faint dark-red semi-transparent rectangle peeks out SW of sub-box 1B (exposed portion ~318 ha); total 1A+1B+exposed sliver ~7018 ha."
+    },
+    "expedition_2": {
+      "year": 2016,
+      "color": "yellow",
+      "hypothesis": "Sr. Castaneda / Rio Sixaola mouth",
+      "published_area_ha": 3500,
+      "polygon": {
+        "name": "Expedition 2 (2016, Yellow, Sixaola / Sr. Castaneda)",
+        "vertices_px": [
+          {
+            "u": 768.85,
+            "v": 687.03
+          },
+          {
+            "u": 818.11,
+            "v": 647.56
+          },
+          {
+            "u": 880.5,
+            "v": 710.45
+          },
+          {
+            "u": 832.79,
+            "v": 751.73
+          }
+        ],
+        "vertices_wgs84_lonlat": [
+          [
+            -82.611731,
+            9.627219
+          ],
+          [
+            -82.581069,
+            9.656209
+          ],
+          [
+            -82.535809,
+            9.617933
+          ],
+          [
+            -82.565349,
+            9.587831
+          ]
+        ],
+        "vertices_wgs84_latlon_aff": [
+          [
+            9.626737,
+            -82.611144
+          ],
+          [
+            9.655566,
+            -82.580463
+          ],
+          [
+            9.617351,
+            -82.535296
+          ],
+          [
+            9.587413,
+            -82.564833
+          ]
+        ],
+        "centroid_wgs84_lonlat": [
+          -82.573489,
+          9.622298
+        ],
+        "edge_fit_samples_and_rms_px": [
+          {
+            "samples": 44,
+            "rms_px": 0.354
+          },
+          {
+            "samples": 60,
+            "rms_px": 0.383
+          },
+          {
+            "samples": 44,
+            "rms_px": 0.332
+          },
+          {
+            "samples": 62,
+            "rms_px": 0.325
+          }
+        ],
+        "sides_geodesic": [
+          {
+            "length_km": 4.648,
+            "length_nm": 2.51,
+            "azimuth_deg_true": 46.38
+          },
+          {
+            "length_km": 6.527,
+            "length_nm": 3.524,
+            "azimuth_deg_true": 130.43
+          },
+          {
+            "length_km": 4.648,
+            "length_nm": 2.509,
+            "azimuth_deg_true": 224.24
+          },
+          {
+            "length_km": 6.701,
+            "length_nm": 3.618,
+            "azimuth_deg_true": 310.56
+          }
+        ],
+        "area_wgs84_homography_ha": 3062.7,
+        "area_wgs84_affine_ha": 3048.8,
+        "area_wgs84_homography_km2": 30.63,
+        "published_area_ha": 3500,
+        "area_ratio_measured_over_published": 0.875,
+        "notes": "Solid-fill boundary fit (no white stroke)"
+      }
+    },
+    "expedition_3": {
+      "year": 2017,
+      "color": "orange",
+      "hypothesis": "Last radio / Changuinola-Bocas del Toro",
+      "published_area_ha": 6000,
+      "polygon": {
+        "name": "Expedition 3 (2017, Orange, Last radio / Changuinola-Bocas)",
+        "vertices_px": [
+          {
+            "u": 873.18,
+            "v": 722.91
+          },
+          {
+            "u": 922.89,
+            "v": 677.95
+          },
+          {
+            "u": 1164.65,
+            "v": 925.1
+          },
+          {
+            "u": 1112.57,
+            "v": 971.04
+          }
+        ],
+        "vertices_wgs84_lonlat": [
+          [
+            -82.539993,
+            9.609243
+          ],
+          [
+            -82.509305,
+            9.641908
+          ],
+          [
+            -82.333398,
+            9.490935
+          ],
+          [
+            -82.365719,
+            9.457489
+          ]
+        ],
+        "vertices_wgs84_latlon_aff": [
+          [
+            9.608703,
+            -82.539483
+          ],
+          [
+            9.64118,
+            -82.508809
+          ],
+          [
+            9.490735,
+            -82.333675
+          ],
+          [
+            9.457492,
+            -82.365883
+          ]
+        ],
+        "centroid_wgs84_lonlat": [
+          -82.437104,
+          9.549894
+        ],
+        "edge_fit_samples_and_rms_px": [
+          {
+            "samples": 49,
+            "rms_px": 0.358
+          },
+          {
+            "samples": 279,
+            "rms_px": 0.397
+          },
+          {
+            "samples": 48,
+            "rms_px": 0.359
+          },
+          {
+            "samples": 279,
+            "rms_px": 0.381
+          }
+        ],
+        "sides_geodesic": [
+          {
+            "length_km": 4.94,
+            "length_nm": 2.667,
+            "azimuth_deg_true": 42.99
+          },
+          {
+            "length_km": 25.53,
+            "length_nm": 13.785,
+            "azimuth_deg_true": 130.84
+          },
+          {
+            "length_km": 5.127,
+            "length_nm": 2.768,
+            "azimuth_deg_true": 223.82
+          },
+          {
+            "length_km": 25.453,
+            "length_nm": 13.743,
+            "azimuth_deg_true": 311.27
+          }
+        ],
+        "area_wgs84_homography_ha": 12818.6,
+        "area_wgs84_affine_ha": 12715.9,
+        "area_wgs84_homography_km2": 128.19,
+        "published_area_ha": 6000,
+        "area_ratio_measured_over_published": 2.136,
+        "notes": "Solid-fill boundary fit; drawn polygon covers ~12,700 ha (~25.3 x 5.0 km), >2x the published 6,000 ha scanned area, indicating planned/nominal corridor rather than net scanned track area"
+      }
+    },
+    "expedition_4": {
+      "year": 2018,
+      "color": "red",
+      "hypothesis": "Life jackets drift / Puerto Limon-Cahuita",
+      "published_area_ha": 8074,
+      "polygon": {
+        "name": "Expedition 4 (2018, Red, Life jackets drift / Limon-Cahuita)",
+        "vertices_px": [
+          {
+            "u": 255.79,
+            "v": 84.71
+          },
+          {
+            "u": 321.4,
+            "v": 46.36
+          },
+          {
+            "u": 463.91,
+            "v": 254.84
+          },
+          {
+            "u": 407.02,
+            "v": 290.38
+          }
+        ],
+        "vertices_wgs84_lonlat": [
+          [
+            -82.987687,
+            9.996971
+          ],
+          [
+            -82.946295,
+            10.026218
+          ],
+          [
+            -82.839608,
+            9.896485
+          ],
+          [
+            -82.875426,
+            9.869636
+          ]
+        ],
+        "vertices_wgs84_latlon_aff": [
+          [
+            9.997113,
+            -82.987834
+          ],
+          [
+            10.026139,
+            -82.946163
+          ],
+          [
+            9.896033,
+            -82.839125
+          ],
+          [
+            9.869361,
+            -82.875118
+          ]
+        ],
+        "centroid_wgs84_lonlat": [
+          -82.912254,
+          9.947328
+        ],
+        "edge_fit_samples_and_rms_px": [
+          {
+            "samples": 46,
+            "rms_px": 0.331
+          },
+          {
+            "samples": 211,
+            "rms_px": 0.407
+          },
+          {
+            "samples": 29,
+            "rms_px": 0.265
+          },
+          {
+            "samples": 199,
+            "rms_px": 0.383
+          }
+        ],
+        "sides_geodesic": [
+          {
+            "length_km": 5.573,
+            "length_nm": 3.009,
+            "azimuth_deg_true": 54.51
+          },
+          {
+            "length_km": 18.514,
+            "length_nm": 9.997,
+            "azimuth_deg_true": 140.8
+          },
+          {
+            "length_km": 4.925,
+            "length_nm": 2.659,
+            "azimuth_deg_true": 232.92
+          },
+          {
+            "length_km": 18.706,
+            "length_nm": 10.1,
+            "azimuth_deg_true": 318.85
+          }
+        ],
+        "area_wgs84_homography_ha": 9742.5,
+        "area_wgs84_affine_ha": 9783.8,
+        "area_wgs84_homography_km2": 97.43,
+        "published_area_ha": 8074,
+        "area_ratio_measured_over_published": 1.207,
+        "notes": "White-border centerline fit; fill-only interior is ~9,090 ha vs centerline ~9,580 ha (+13-19% above published 8,074 ha scanned area)"
+      }
+    }
+  },
+  "track_lines_from_MRLM": {
+    "note": "Both lines originate at Puerto Limon Airport (MRLM, ~9.9576\u00b0N, 83.0220\u00b0W); GREEN also has a short inland feeder segment from Puerto Limon city center (~9.99\u00b0N, 83.03\u00b0W) down to MRLM before heading ESE.",
+    "green": {
+      "pixel_fit_samples": 1276,
+      "pixel_linear_slope_dv_du": 0.435071,
+      "pixel_linear_intercept": 52.569,
+      "pixel_linear_rms_px": 0.265,
+      "start_px": [
+        199.5,
+        139.37
+      ],
+      "end_px": [
+        1515.0,
+        711.7
+      ],
+      "start_wgs84_lonlat": [
+        -83.021919,
+        9.957498
+      ],
+      "mid_wgs84_lonlat": [
+        -82.567699,
+        9.805973
+      ],
+      "end_wgs84_lonlat": [
+        -82.109981,
+        9.652536
+      ],
+      "visible_length_km": 105.58,
+      "visible_length_nm": 57.01,
+      "geodesic_initial_azimuth_hom_deg_true": 108.55,
+      "geodesic_final_azimuth_hom_deg_true": 108.71,
+      "geodesic_initial_azimuth_aff_deg_true": 108.68,
+      "reciprocal_inbound_azimuth_deg_true": 288.55,
+      "rhumb_line_azimuth_deg_true": 108.75,
+      "extension_points": [
+        {
+          "dist_km": 50,
+          "lon": -82.58983,
+          "lat": 9.81338
+        },
+        {
+          "dist_km": 100,
+          "lon": -82.15811,
+          "lat": 9.66871
+        },
+        {
+          "dist_km": 150,
+          "lon": -81.72676,
+          "lat": 9.52349
+        },
+        {
+          "dist_km": 200,
+          "lon": -81.29577,
+          "lat": 9.37774
+        },
+        {
+          "dist_km": 250,
+          "lon": -80.86515,
+          "lat": 9.23147
+        },
+        {
+          "dist_km": 285,
+          "lon": -80.56393,
+          "lat": 9.12877
+        },
+        {
+          "dist_km": 350,
+          "lon": -80.00496,
+          "lat": 8.93738
+        },
+        {
+          "dist_km": 395,
+          "lon": -79.61833,
+          "lat": 8.80438
+        },
+        {
+          "dist_km": 402,
+          "lon": -79.55822,
+          "lat": 8.78366
+        }
+      ],
+      "waypoint_cpa_analysis": [
+        {
+          "waypoint": "Taboga_VOR_TBG",
+          "waypoint_wgs84_lonlat": [
+            -79.562017,
+            8.787471
+          ],
+          "distance_from_MRLM_km": 401.47,
+          "true_azimuth_from_MRLM_deg": 108.52,
+          "azimuth_diff_deg": -0.04,
+          "cpa_km": 0.26,
+          "cpa_nm": 0.14,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Howard_AFB_MPHO",
+          "waypoint_wgs84_lonlat": [
+            -79.598397,
+            8.916265
+          ],
+          "distance_from_MRLM_km": 393.22,
+          "true_azimuth_from_MRLM_deg": 106.74,
+          "azimuth_diff_deg": -1.81,
+          "cpa_km": 12.41,
+          "cpa_nm": 6.7,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Albrook_MPMG",
+          "waypoint_wgs84_lonlat": [
+            -79.5556,
+            8.9733
+          ],
+          "distance_from_MRLM_km": 395.9,
+          "true_azimuth_from_MRLM_deg": 105.67,
+          "azimuth_diff_deg": -2.88,
+          "cpa_km": 19.91,
+          "cpa_nm": 10.75,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Tocumen_Airport_MPTO",
+          "waypoint_wgs84_lonlat": [
+            -79.38345,
+            9.07136
+          ],
+          "distance_from_MRLM_km": 411.34,
+          "true_azimuth_from_MRLM_deg": 103.48,
+          "azimuth_diff_deg": -5.08,
+          "cpa_km": 36.36,
+          "cpa_nm": 19.63,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Dodge_County_SAR_Target_MOV21_65",
+          "waypoint_wgs84_lonlat": [
+            -80.583333,
+            9.091667
+          ],
+          "distance_from_MRLM_km": 284.35,
+          "true_azimuth_from_MRLM_deg": 109.48,
+          "azimuth_diff_deg": 0.92,
+          "cpa_km": 4.57,
+          "cpa_nm": 2.47,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Dodge_County_Pereyra_Debris",
+          "waypoint_wgs84_lonlat": [
+            -80.55,
+            9.208333
+          ],
+          "distance_from_MRLM_km": 283.72,
+          "true_azimuth_from_MRLM_deg": 106.77,
+          "azimuth_diff_deg": -1.78,
+          "cpa_km": 8.82,
+          "cpa_nm": 4.76,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Dodge_County_Jacket_Debris",
+          "waypoint_wgs84_lonlat": [
+            -80.18,
+            9.358333
+          ],
+          "distance_from_MRLM_km": 318.87,
+          "true_azimuth_from_MRLM_deg": 101.75,
+          "azimuth_diff_deg": -6.8,
+          "cpa_km": 37.74,
+          "cpa_nm": 20.38,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Mike5_9N40_81W30",
+          "waypoint_wgs84_lonlat": [
+            -81.5,
+            9.666667
+          ],
+          "distance_from_MRLM_km": 170.03,
+          "true_azimuth_from_MRLM_deg": 100.78,
+          "azimuth_diff_deg": -7.78,
+          "cpa_km": 23.01,
+          "cpa_nm": 12.42,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Escudo_de_Veraguas",
+          "waypoint_wgs84_lonlat": [
+            -81.558681,
+            9.097151
+          ],
+          "distance_from_MRLM_km": 186.72,
+          "true_azimuth_from_MRLM_deg": 120.52,
+          "azimuth_diff_deg": 11.96,
+          "cpa_km": 38.7,
+          "cpa_nm": 20.89,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Peninsula_Valiente",
+          "waypoint_wgs84_lonlat": [
+            -81.895,
+            9.17
+          ],
+          "distance_from_MRLM_km": 151.3,
+          "true_azimuth_from_MRLM_deg": 125.05,
+          "azimuth_diff_deg": 16.5,
+          "cpa_km": 42.96,
+          "cpa_nm": 23.2,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Bocas_del_Toro_Airport_MPBO",
+          "waypoint_wgs84_lonlat": [
+            -82.250947,
+            9.340844
+          ],
+          "distance_from_MRLM_km": 108.68,
+          "true_azimuth_from_MRLM_deg": 128.8,
+          "azimuth_diff_deg": 20.25,
+          "cpa_km": 37.62,
+          "cpa_nm": 20.31,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Isla_Colon_North_Tip",
+          "waypoint_wgs84_lonlat": [
+            -82.286702,
+            9.441083
+          ],
+          "distance_from_MRLM_km": 98.85,
+          "true_azimuth_from_MRLM_deg": 125.23,
+          "azimuth_diff_deg": 16.68,
+          "cpa_km": 28.37,
+          "cpa_nm": 15.32,
+          "side_of_line": "SOUTH_RIGHT"
+        }
+      ]
+    },
+    "magenta": {
+      "pixel_fit_samples": 1254,
+      "pixel_linear_slope_dv_du": 0.471688,
+      "pixel_linear_intercept": 45.032,
+      "pixel_linear_rms_px": 4.215,
+      "start_px": [
+        199.5,
+        139.13
+      ],
+      "end_px": [
+        1515.0,
+        759.64
+      ],
+      "start_wgs84_lonlat": [
+        -83.021932,
+        9.957651
+      ],
+      "mid_wgs84_lonlat": [
+        -82.566344,
+        9.790134
+      ],
+      "end_wgs84_lonlat": [
+        -82.107281,
+        9.62056
+      ],
+      "visible_length_km": 107.05,
+      "visible_length_nm": 57.8,
+      "geodesic_initial_azimuth_hom_deg_true": 110.3,
+      "geodesic_final_azimuth_hom_deg_true": 110.46,
+      "geodesic_initial_azimuth_aff_deg_true": 110.42,
+      "reciprocal_inbound_azimuth_deg_true": 290.3,
+      "rhumb_line_azimuth_deg_true": 110.51,
+      "extension_points": [
+        {
+          "dist_km": 50,
+          "lon": -82.59449,
+          "lat": 9.80051
+        },
+        {
+          "dist_km": 100,
+          "lon": -82.16745,
+          "lat": 9.64283
+        },
+        {
+          "dist_km": 150,
+          "lon": -81.7408,
+          "lat": 9.48462
+        },
+        {
+          "dist_km": 200,
+          "lon": -81.31455,
+          "lat": 9.32589
+        },
+        {
+          "dist_km": 250,
+          "lon": -80.88869,
+          "lat": 9.16665
+        },
+        {
+          "dist_km": 285,
+          "lon": -80.59081,
+          "lat": 9.05488
+        },
+        {
+          "dist_km": 350,
+          "lon": -80.03809,
+          "lat": 8.84667
+        },
+        {
+          "dist_km": 395,
+          "lon": -79.6558,
+          "lat": 8.70204
+        },
+        {
+          "dist_km": 402,
+          "lon": -79.59636,
+          "lat": 8.67951
+        }
+      ],
+      "waypoint_cpa_analysis": [
+        {
+          "waypoint": "Taboga_VOR_TBG",
+          "waypoint_wgs84_lonlat": [
+            -79.562017,
+            8.787471
+          ],
+          "distance_from_MRLM_km": 401.47,
+          "true_azimuth_from_MRLM_deg": 108.52,
+          "azimuth_diff_deg": -1.79,
+          "cpa_km": 12.5,
+          "cpa_nm": 6.75,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Howard_AFB_MPHO",
+          "waypoint_wgs84_lonlat": [
+            -79.598397,
+            8.916265
+          ],
+          "distance_from_MRLM_km": 393.22,
+          "true_azimuth_from_MRLM_deg": 106.75,
+          "azimuth_diff_deg": -3.56,
+          "cpa_km": 24.39,
+          "cpa_nm": 13.17,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Albrook_MPMG",
+          "waypoint_wgs84_lonlat": [
+            -79.5556,
+            8.9733
+          ],
+          "distance_from_MRLM_km": 395.91,
+          "true_azimuth_from_MRLM_deg": 105.67,
+          "azimuth_diff_deg": -4.63,
+          "cpa_km": 31.96,
+          "cpa_nm": 17.26,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Tocumen_Airport_MPTO",
+          "waypoint_wgs84_lonlat": [
+            -79.38345,
+            9.07136
+          ],
+          "distance_from_MRLM_km": 411.34,
+          "true_azimuth_from_MRLM_deg": 103.48,
+          "azimuth_diff_deg": -6.82,
+          "cpa_km": 48.84,
+          "cpa_nm": 26.37,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Dodge_County_SAR_Target_MOV21_65",
+          "waypoint_wgs84_lonlat": [
+            -80.583333,
+            9.091667
+          ],
+          "distance_from_MRLM_km": 284.36,
+          "true_azimuth_from_MRLM_deg": 109.48,
+          "azimuth_diff_deg": -0.83,
+          "cpa_km": 4.1,
+          "cpa_nm": 2.21,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Dodge_County_Pereyra_Debris",
+          "waypoint_wgs84_lonlat": [
+            -80.55,
+            9.208333
+          ],
+          "distance_from_MRLM_km": 283.73,
+          "true_azimuth_from_MRLM_deg": 106.78,
+          "azimuth_diff_deg": -3.53,
+          "cpa_km": 17.46,
+          "cpa_nm": 9.43,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Dodge_County_Jacket_Debris",
+          "waypoint_wgs84_lonlat": [
+            -80.18,
+            9.358333
+          ],
+          "distance_from_MRLM_km": 318.87,
+          "true_azimuth_from_MRLM_deg": 101.76,
+          "azimuth_diff_deg": -8.55,
+          "cpa_km": 47.37,
+          "cpa_nm": 25.58,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Mike5_9N40_81W30",
+          "waypoint_wgs84_lonlat": [
+            -81.5,
+            9.666667
+          ],
+          "distance_from_MRLM_km": 170.03,
+          "true_azimuth_from_MRLM_deg": 100.78,
+          "azimuth_diff_deg": -9.52,
+          "cpa_km": 28.13,
+          "cpa_nm": 15.19,
+          "side_of_line": "NORTH_LEFT"
+        },
+        {
+          "waypoint": "Escudo_de_Veraguas",
+          "waypoint_wgs84_lonlat": [
+            -81.558681,
+            9.097151
+          ],
+          "distance_from_MRLM_km": 186.73,
+          "true_azimuth_from_MRLM_deg": 120.52,
+          "azimuth_diff_deg": 10.22,
+          "cpa_km": 33.11,
+          "cpa_nm": 17.88,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Peninsula_Valiente",
+          "waypoint_wgs84_lonlat": [
+            -81.895,
+            9.17
+          ],
+          "distance_from_MRLM_km": 151.31,
+          "true_azimuth_from_MRLM_deg": 125.06,
+          "azimuth_diff_deg": 14.75,
+          "cpa_km": 38.53,
+          "cpa_nm": 20.8,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Bocas_del_Toro_Airport_MPBO",
+          "waypoint_wgs84_lonlat": [
+            -82.250947,
+            9.340844
+          ],
+          "distance_from_MRLM_km": 108.7,
+          "true_azimuth_from_MRLM_deg": 128.81,
+          "azimuth_diff_deg": 18.51,
+          "cpa_km": 34.5,
+          "cpa_nm": 18.63,
+          "side_of_line": "SOUTH_RIGHT"
+        },
+        {
+          "waypoint": "Isla_Colon_North_Tip",
+          "waypoint_wgs84_lonlat": [
+            -82.286702,
+            9.441083
+          ],
+          "distance_from_MRLM_km": 98.86,
+          "true_azimuth_from_MRLM_deg": 125.24,
+          "azimuth_diff_deg": 14.94,
+          "cpa_km": 25.48,
+          "cpa_nm": 13.76,
+          "side_of_line": "SOUTH_RIGHT"
+        }
+      ]
+    }
+  }
+}

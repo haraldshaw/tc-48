@@ -1,0 +1,18 @@
+id,utc,panama_est,event_type,lat,lon,coord_precision,unit,item_category,items,drift_tier,source
+S01,1965-11-05T20:15:00Z,1965-11-05 15:15,sighting,9.31667,-80.11667,arcmin,Aircraft N075,debris_unconfirmed,Yellowish-brown floating object 10x12 ft,unconfirmed,Albrook RCC 05/1515/rc
+A1,1965-11-07T15:50:00Z,1965-11-07 10:50,sighting,9.75000,-82.33333,arcmin,AF-50967,debris_airborne,Bright white floating debris (42.64 NM ESE Limon; +1.46 NM off Mike Route),upstream_sighting,JT Report OBJETOS AVISTADOS
+A0,1965-11-07T16:06:00Z,1965-11-07 11:06,sighting,9.51667,-81.83333,arcmin,Aircraft 782-173,debris_airborne,Floating debris between Escudo & Bocas (-2.07 NM off Mike Route),upstream_sighting,JT Report OBJETOS AVISTADOS
+B1,1965-11-07T13:52:00Z,1965-11-07 08:52,sighting,8.90000,-80.93333,arcmin,Unit 542,life_vest_raft,Debris and yellow life raft (22.4 NM S of M-5),core_drift,Albrook log / JT Report
+B2,1965-11-07T14:10:00Z,1965-11-07 09:10,sighting,8.86667,-80.91667,approx_3mi_off_veraguas,Unit 542,life_vest,9 life jackets 3 mi off Rio Veraguas,core_drift,JT Report
+B0,1965-11-07T15:40:00Z,1965-11-07 10:40,sighting,8.91667,-80.93333,arcmin,U-10 / 542,life_vest_raft,15 life jackets and 1 life raft,core_drift,JT Report
+N1,1965-11-07T16:45:00Z,1965-11-07 11:45,recovery,8.91667,-80.93333,arcmin,Boat Maria Rosa,life_vest,1 life jacket recovered (5 more handed to Crash Boat 903 with PNM stamp & shark bites),confirmed_recovery,JT Report / GSAF #1394
+B2_BODY,1965-11-07T19:40:00Z,1965-11-07 14:40,sighting,8.86667,-80.91667,approx_3mi_off_veraguas,Aircraft 173,human_remains_unrecovered,1 body wearing life vest 3 mi off Rio Veraguas (unrecovered),core_drift,JT Report / GSAF #1394
+N2,1965-11-07T22:10:00Z,1965-11-07 17:10,recovery,9.10000,-80.58333,approx_2mi_off_cocle,HU-16 Albatross (U-16),aircraft_gear,1 oxygen bottle on beach; 1 cap; 1 life jacket near Rio Cocle del Norte,confirmed_recovery,JT Report
+N3,1965-11-08T12:34:00Z,1965-11-08 07:34,recovery,9.26667,-80.20000,arcmin,USAF Crash Boat 923,life_vest,2 life jackets recovered,confirmed_recovery,JT Report
+DC_BOAT,1965-11-08T14:20:00Z,1965-11-08 09:20,recovery,9.36000,-80.17833,tenth_arcmin,USS Dodge County (LST-722),unrelated_drift,Adrift outboard motor boat ID 027G along same convergence line,drift_line_marker,USS Dodge County Deck Log p.11
+DC_VEST,1965-11-08T14:45:00Z,1965-11-08 09:45,recovery,9.35833,-80.18000,tenth_arcmin,USS Dodge County (LST-722),life_vest_stamped,Yellow life jacket Vinaia/Vinaix stamped Prefectura Nacional Maritima 18 Sept 1964 No. 19079,primary_deck_log,USS Dodge County Deck Log p.11
+N4,1965-11-08T14:50:00Z,1965-11-08 09:50,recovery,9.25000,-80.23333,arcmin,Unit N4,aircraft_debris,1 fuselage interior lining piece & semi-burned box labeled explosivos,confirmed_recovery,JT Report
+N5,1965-11-08T15:15:00Z,1965-11-08 10:15,recovery,9.36000,-80.17833,tenth_arcmin,Unit 0276 / Dodge County area,life_vest_blood,1 bloodstained life jacket,confirmed_recovery,JT Report
+DC_SHIRT,1965-11-08T19:10:00Z,1965-11-08 14:10,recovery,9.20500,-80.55000,tenth_arcmin,USS Dodge County (LST-722),uniform,1 military-type blue shirt made in Argentina (following USAF boat along line of drift),primary_deck_log,USS Dodge County Deck Log p.12
+DC_PEREYRA,1965-11-08T19:20:00Z,1965-11-08 14:20,recovery,9.20833,-80.55000,tenth_arcmin,USS Dodge County (LST-722),passport_uniform,Dark blue Air Force blouse; Official Passport #13176 & vac cert of Cadet Julio Mario Pereyra,primary_deck_log,USS Dodge County Deck Log p.12
+C1,1965-11-09T12:20:00Z,1965-11-09 07:20,sighting,9.36667,-79.96667,approx_fort_sherman,U-10 (96) / 766,life_vest,3 life jackets & white debris drifting SW->NE 1-5 mi off Fort Sherman / Rio Chagres,downstream_drift,JT Report OBJETOS AVISTADOS

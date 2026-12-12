@@ -1,0 +1,4 @@
+branch_id,branch_code,label,n_flights,sea_impact_pct,coastal_lowland_lt400m_pct,all_land_gt400m_pct,interior_talamanca_gt400m_pct,limon_arrival_pct,median_end_lat,median_end_lon
+0,Early_Albrook,Albrook temprana (12:36–12:55Z),4000,99.6500,0.3500,0.0000,0.0000,0.0000,9.4428,-81.7627
+1,TwoEng_Protti,2 motores fuera (Protti + B.S.55),4000,77.9500,17.9500,2.4500,0.2750,1.6500,9.6870,-82.5460
+2,ThreeEng_Protti,3 motores (solo #3 en bandera),4000,36.8500,25.3750,21.1250,14.6500,16.6500,9.7909,-82.9363

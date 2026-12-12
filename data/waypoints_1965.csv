@@ -1,0 +1,24 @@
+id,name,category,code_1965,lat,lon,elev_m,rwy_ft_1965,source,notes
+MBHO,Howard AFB (Panama CZ),airfield,MBHO,8.91479,-79.59960,16,8500,OurAirports/FLIP 1965,TC-48 & T-43 departure airfield; RWY 18/36 8500 ft paved
+TBG,Taboga Island VORTAC,navaid,TBG 110.0 / 314,8.78750,-79.56200,305,,FLIP 1962/1965,Origin of Mike Route (286M 90 NM to M-5)
+SEMAPHORE,Semaphore Hill FAA Radar,radar,ARSR,9.08333,-79.66667,265,,USAF/FAA 1965,Long-range Panama radar (870 ft ASL); lost TC-48 ~110 NM from TBG
+FTD,France Field VORTAC (Colon),navaid,FTD 109.0 / 326,9.35664,-79.86740,8,,OurAirports/FLIP 1965,V-12 262M 68 NM to M-5
+M5_REAL,MIKE 5 (Real 1965 FLIP Chart),waypoint,M-5 (ex T-3),9.26667,-81.00000,0,,1962/1965 USAF/USN FLIP & USS John R. Pierce,Exact 1965 reporting point 09°16'N 81°00'W; 85.74 NM from MBHO & 126.75 NM from MRLM
+M5_MYTH,MIKE 5 (Discredited 1968 Panorama),waypoint_myth,M-5 (myth),9.66667,-81.50000,0,,Panorama Jan 1968,Secondary-literature error 09°40'N 81°30'W; 38.07 NM (70.5 km) NW of real M-5
+ESCUDO,Isla Escudo de Veraguas,landmark,,9.09715,-81.55868,10,,OSM/ETOPO,Island referenced by TC-48 at 12:45Z (a un lado de Escudo de Veragua)
+MPBO,Bocas del Toro (Isla Colon),airfield,MPBO,9.34085,-82.25080,2,2800,OurAirports/FLIP 1962,RWY 2800 ft in 1962-65 (too short for heavy C-54G); referenced at 13:05Z
+MPCH,Changuinola,airfield,MPCH,9.45896,-82.51506,6,3000,OurAirports,Banana-company coastal strip near Sixaola border
+SIXAOLA,Boca del Rio Sixaola,landmark,,9.57269,-82.56829,3,,OSM,CR-Panama border river mouth (Sr. Castaneda acoustic witness)
+MANZANILLO,Punta Mona / Manzanillo,landmark,,9.62507,-82.62045,13,,OSM,Coastal headland between Sixaola and Puerto Viejo
+PTO_VIEJO,Puerto Viejo de Talamanca,landmark,,9.65649,-82.75357,6,,OSM,Coastal town inside unscanned gap between Exp 1 and Exp 2
+CAHUITA,Punta Cahuita / Playa Negra,landmark,,9.74958,-82.81581,7,,OSM,Headland adjacent to Exp 1 (2015) sonar area
+MRLM,Puerto Limon Airport,airfield,MRLM / TIKY 380,9.95796,-83.02200,2,4400,OurAirports/FLIP 1962-65,Emergency diversion target; NDB TIKY 380 kHz; RWY 14/32 4400 ft in 1965
+MROC,El Coco (San Jose SJO),airfield,MROC / TIO 115.7,9.99386,-84.20880,921,8000,OurAirports/FLIP 1965,LACSA 616 departure (12:30Z); separated from Caribbean by Cordillera de Talamanca
+MSSS,Ilopango (San Salvador),airfield,MSSS,13.69950,-89.11990,618,7350,OurAirports,TC-48 & T-43 planned destination (T-43 landed 15:19Z)
+DAVID,David NDB (Panama),navaid,TA 350,8.39100,-82.43500,27,,OurAirports/FLIP 1965,053M radial (233M reciprocal) intersects M-5; David Tower relayed 12:27Z
+COLON,Colon / Cristobal Harbor,landmark,,9.35046,-79.90256,2,,OSM,Caribbean entrance to Panama Canal; Fort Sherman/Toro Pt nearby
+LAGARTO,Lagarto (Colon Coast),landmark,,9.23232,-80.08174,6,,OSM,USS Dodge County overnight anchorage Nov 9-10 (09°15.5'N 80°05.7'W)
+MATAMA,Fila de Matama (Talamanca),terrain,,9.76000,-83.25000,2200,,OSM/missing.aero,Cordillera de Talamanca ridge (~400-2200 m); 2021 missing.aero ZI
+CHIRRIPO,Cerro Chirripo (Talamanca),terrain,,9.48417,-83.48861,3820,,OSM/ETOPO,Highest peak of Cordillera de Talamanca (12533 ft)
+PANDORA,Pandora (Valle La Estrella),landmark,,9.73222,-82.98340,35,,OSM,Valle La Estrella airstrip referenced by Penshurst witnesses
+PENSHURST,Penshurst (Limon),landmark,,9.77600,-82.90900,15,,OSM/Panorama 1968,Site of 10:00-11:00 AM witness sightings (Medrano & Alvarado)
