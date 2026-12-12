@@ -17,6 +17,7 @@ CACHE = Path(os.environ.get("TC48_CACHE") or (ROOT / "cache"))
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
+DOCS_DATA = ROOT / "docs" / "data"
 
 USER_AGENT = "TC48-Forensic-Reconstruction/1.0"
 
@@ -180,6 +181,8 @@ def read_manifest(manifest_path: Path | None = None) -> Dict[str, str]:
         if not line or line.startswith("#"):
             continue
         digest, name = line.split("  ", 1)
+        if name in out:
+            raise ValueError(f"Duplicate manifest entry for {name} in {mpath}")
         out[name] = digest
     return out
 

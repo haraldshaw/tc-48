@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Tuple
 
 import numpy as np
@@ -44,6 +44,7 @@ class BayesianResult:
     lacsa_1305: Tuple[float, float, float]
     priority_boxes: pd.DataFrame
     sensitivity_table: pd.DataFrame
+    scenario_grids: Dict[str, np.ndarray] = field(default_factory=dict)
 
 
 def _kde_2d(
@@ -317,12 +318,17 @@ def build_bayesian_synthesis(
     lost_b1_sea = 100.0 * float((flight.impact_mode[b1] == 0).mean())
     lost_b2_sea = 100.0 * float((flight.impact_mode[b2] == 0).mean())
 
+    grid_s2 = _combine_sea(k_b1, k_drift_surf, True, True)
+    grid_s3 = _combine_sea(k_b2, k_drift_surf, True, True)
+    grid_s4 = _combine_sea(k_b0, k_drift_surf, False, False)
+    grid_s5 = _combine_sea(p_flight, k_drift_drog, True, True)
+
     sens_rows = [
         _stats_for("S1_Baseline_Joint (20% Early + 55% 2-Eng + 25% 3-Eng + 1965 Drift + Radio)", posterior_sea),
-        _stats_for("S2_TwoEngine_Protti_Only (1965 MaeWest Drift + Radio)", _combine_sea(k_b1, k_drift_surf, True, True)),
-        _stats_for("S3_ThreeEngine_Protti_Only (1965 MaeWest Drift + Radio)", _combine_sea(k_b2, k_drift_surf, True, True)),
-        _stats_for("S4_Early_Albrook_RadarLoss (1965 Drift, No 13:05Z Radio)", _combine_sea(k_b0, k_drift_surf, False, False)),
-        _stats_for("S5_Drogued_10m_Drift_Control (No Windage, Baseline Flight)", _combine_sea(p_flight, k_drift_drog, True, True)),
+        _stats_for("S2_TwoEngine_Protti_Only (1965 MaeWest Drift + Radio)", grid_s2),
+        _stats_for("S3_ThreeEngine_Protti_Only (1965 MaeWest Drift + Radio)", grid_s3),
+        _stats_for("S4_Early_Albrook_RadarLoss (1965 Drift, No 13:05Z Radio)", grid_s4),
+        _stats_for("S5_Drogued_10m_Drift_Control (No Windage, Baseline Flight)", grid_s5),
         _stats_for("S6_Aerodynamics_Only_No_Drift_Prior (Sea+Land Unconditioned)", p_flight),
         _stats_for("S7_Land_Only_Sensitivity (Assuming 0% Sea-Recovery Authenticity)", post_land, is_land_only=True),
     ]
@@ -352,4 +358,13 @@ def build_bayesian_synthesis(
         lacsa_1305=lacsa_1305,
         priority_boxes=priority_df,
         sensitivity_table=sens_df,
+        scenario_grids={
+            "S1": posterior_sea,
+            "S2": grid_s2,
+            "S3": grid_s3,
+            "S4": grid_s4,
+            "S5": grid_s5,
+            "S6": p_flight,
+            "S7": post_land,
+        },
     )

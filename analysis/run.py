@@ -14,7 +14,7 @@ from analysis.drift import (
     run_drift_inversion,
     summarize_drifter_dataset,
 )
-from analysis.fetch import RESULTS, UpstreamDriftError, prepare, verify_manifest, write_manifest
+from analysis.fetch import RESULTS, SOURCES, UpstreamDriftError, prepare, read_manifest, verify_manifest, write_manifest
 from analysis.kinematics import (
     mike5_audit,
     semaphore_radar_cutoff,
@@ -24,6 +24,7 @@ from analysis.kinematics import (
 from analysis.synthesis import build_bayesian_synthesis
 from analysis.terrain import load_etopo, load_gmrt, load_land_geometry
 from analysis.weather import load_era5, load_ncep_upper_air, summarize_nov3_weather
+from analysis.web_export import export_web_bundle
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -44,8 +45,23 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     RESULTS.mkdir(parents=True, exist_ok=True)
-    paths = prepare()
     manifest_path = RESULTS / "sources.sha256"
+    # Fail fast on missing, empty, duplicate, or incomplete manifest BEFORE any network download
+    if not args.update_manifest:
+        expected = read_manifest(manifest_path)
+        if not expected:
+            raise RuntimeError(
+                "Input manifest is empty (fail-closed verification requires hashes for all active inputs)."
+            )
+        missing_from_manifest = sorted(set(SOURCES) - set(expected))
+        unexpected_in_manifest = sorted(set(expected) - set(SOURCES))
+        if missing_from_manifest or unexpected_in_manifest:
+            raise RuntimeError(
+                "Input manifest coverage mismatch (fail-closed verification aborted): "
+                f"missing_from_manifest={missing_from_manifest}, unexpected_in_manifest={unexpected_in_manifest}"
+            )
+
+    paths = prepare()
     if args.update_manifest:
         write_manifest(paths, manifest_path)
     else:
@@ -116,10 +132,29 @@ def main(argv: list[str] | None = None) -> None:
         figures.plate_06_bayesian_targets(syn, boxes, land_geom),
     ]
 
+    # 8. Export pipeline-verified interactive web bundle into docs/data/
+    web_json = export_web_bundle(
+        mike_df=mike_df,
+        wx_df=wx_df,
+        era5=era5,
+        ncep=ncep,
+        drifter_summary=drifter_summary,
+        bench_df=bench_df,
+        df1=df1,
+        flight_outcomes=flight_outcomes,
+        drift=drift,
+        syn=syn,
+        boxes=boxes,
+        cov_df=cov_df,
+        etopo=etopo,
+        gmrt=gmrt,
+        land_geom=land_geom,
+    )
+
     print(f"Verified radar cutoff: {semaphore_radar_cutoff()}")
     print(f"Total 2015-2018 sonar captured posterior: {cap_cov:.2f}% (missed: {100.0 - cap_cov:.2f}%)")
     print(f"Top 3 disjoint priority boxes capture: {syn.priority_boxes.iloc[:3]['posterior_mass_pct'].sum():.2f}%")
-    print(f"Generated {len(figs)} figures and 9 verified tables in {RESULTS}.")
+    print(f"Generated {len(figs)} figures, 9 verified tables in {RESULTS}, and web bundle {web_json}.")
 
 
 if __name__ == "__main__":

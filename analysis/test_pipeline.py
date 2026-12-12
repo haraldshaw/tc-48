@@ -20,7 +20,7 @@ from analysis.drift import (
     run_drift_inversion,
     summarize_drifter_dataset,
 )
-from analysis.fetch import FIGURES, RESULTS, SOURCES, UpstreamDriftError, canonical_sha256, verify_manifest
+from analysis.fetch import DOCS_DATA, FIGURES, RESULTS, ROOT, SOURCES, UpstreamDriftError, canonical_sha256, read_manifest, verify_manifest
 from analysis.kinematics import mike5_audit, simulate_c54_trajectories, summarize_flight_outcomes
 from analysis.synthesis import build_bayesian_synthesis
 from analysis.terrain import load_etopo, load_gmrt, load_land_geometry
@@ -57,9 +57,17 @@ def test_verify_manifest_rejects_empty_and_truncated_manifests(tmp_path: Path):
 def test_run_main_fails_closed_on_missing_empty_and_truncated_manifests_even_with_drift_flag(
     tmp_path: Path, monkeypatch
 ):
-    """Even --allow-upstream-drift MUST abort on missing, empty, or truncated manifests."""
+    """Missing, empty, duplicate, or truncated manifests MUST fail fast BEFORE any network prepare()."""
+    prepare_calls = 0
+
+    def _forbidden_prepare(*args, **kwargs):
+        nonlocal prepare_calls
+        prepare_calls += 1
+        raise AssertionError("prepare() must not execute when manifest pre-validation fails")
+
     monkeypatch.setattr(run, "RESULTS", tmp_path)
     monkeypatch.setattr(fetch, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "prepare", _forbidden_prepare)
 
     # 1. Missing manifest -> FileNotFoundError in both default and --allow-upstream-drift modes
     with pytest.raises(FileNotFoundError, match="Reference manifest not found"):
@@ -81,6 +89,14 @@ def test_run_main_fails_closed_on_missing_empty_and_truncated_manifests_even_wit
     (tmp_path / "sources.sha256").write_text(full_lines[0] + "\n", encoding="utf-8")
     with pytest.raises(RuntimeError, match="coverage mismatch"):
         run.main(["--allow-upstream-drift"])
+
+    # 4. Duplicate manifest entry -> ValueError
+    dup_m = tmp_path / "dup.sha256"
+    dup_m.write_text("0" * 64 + "  aoml_drifter_6hour_qc.csv\n" + "\n".join(full_lines) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Duplicate manifest entry"):
+        read_manifest(dup_m)
+
+    assert prepare_calls == 0
 
 
 def test_canonical_hash_strips_volatile_era5_generationtime_and_catches_tampering(tmp_path: Path):
@@ -220,3 +236,32 @@ def test_tables_consistent_disjoint_and_probability_conserved():
     assert "nearshore_oct_dec_uncertain_n" in ds.columns
     assert "floating_median_nov8_lon" in fv.columns
     assert "median_nov8_lon" not in fv.columns
+
+
+def test_web_bundle_exists_and_matches_verified_tables():
+    """Interactive docs/ web assets & data/tc48_web.json must stay 100% synced with verified CSV outputs."""
+    docs = ROOT / "docs"
+    for fn in ("index.html", "styles.css", "app.js", ".nojekyll"):
+        p = docs / fn
+        assert p.exists(), f"Missing web asset: {p}"
+
+    bundle_path = DOCS_DATA / "tc48_web.json"
+    assert bundle_path.exists() and bundle_path.stat().st_size > 50_000
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+
+    for sk in ("S1", "S2", "S3", "S4", "S5", "S6", "S7"):
+        ov = DOCS_DATA / f"overlay_{sk}.png"
+        assert ov.exists() and ov.stat().st_size > 5_000
+
+    cov = pd.read_csv(RESULTS / "sonar_coverage_audit.csv")
+    prio = pd.read_csv(RESULTS / "priority_search_boxes.csv")
+    cap_cov = float(cov.loc[cov["expedition"] == "ALL_EXP_1_4", "captured_posterior_pct"].iloc[0])
+    top3 = float(prio.iloc[:3]["posterior_mass_pct"].sum())
+    assert abs(bundle["meta"]["total_captured_pct"] - cap_cov) < 0.02
+    assert abs(bundle["meta"]["top3_priority_pct"] - top3) < 0.02
+    assert len(bundle["drifters_2017"]) == 3
+    assert len(bundle["expeditions"]) == 4
+    assert len(bundle["priority_boxes"]) == 4
+    assert len(bundle["sensitivity"]) == 7
+    assert bundle["inspector_grid"]["nrows"] == 81 and bundle["inspector_grid"]["ncols"] == 161
+    assert abs(sum(b["pct"] for b in bundle["depth_histogram"]) - 100.0) < 0.15

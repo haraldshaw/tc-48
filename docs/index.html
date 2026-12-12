@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avión TC-48 (1965) · Atlas Forense Interactivo</title>
+  <meta name="description" content="Reconstrucción geoespacial, aerodinámica y oceanográfica reproducible de la desaparición del Douglas C-54G TC-48 (3 de noviembre de 1965) con datos públicos verificados." />
+  <meta property="og:title" content="Avión TC-48 (1965) · Reconstrucción forense interactiva" />
+  <meta property="og:description" content="Por qué 60 años de búsquedas dejaron sin cubrir el 93,6% de la zona marítima probable y qué corredores prioritarios emergen desde datos públicos de 1965–2020." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>TC-48 · 1965</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#mapa" data-i18n="nav_map">Mapa</a>
+        <a href="#cronologia" data-i18n="nav_timeline">Cronología</a>
+        <a href="#aerodinamica" data-i18n="nav_aero">Descenso</a>
+        <a href="#sonar" data-i18n="nav_sonar">Trampa 200 m</a>
+        <a href="#corredores" data-i18n="nav_boxes">Corredores</a>
+        <a href="#limites" data-i18n="nav_limits">Límites</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="gh-link" href="https://github.com/haraldshaw/tc-48" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="hero_eyebrow">FUERZA AÉREA ARGENTINA · DOUGLAS C-54G SKYMASTER · 3 DE NOVIEMBRE DE 1965</p>
+        <h1 class="hero-title" data-i18n="hero_title">Por qué 60 años de búsquedas no encontraron el TC-48 — y dónde mirar ahora</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          El 3 de noviembre de 1965, el TC-48 desapareció entre Howard AFB (Panamá) y San Salvador con <strong>68 personas a bordo</strong> (54 cadetes, 5 oficiales y 9 tripulantes). Esta exploración interactiva cruza documentos primarios de 1965–1966 con 11 conjuntos geofísicos públicos verificados por SHA-256: tormenta horaria ERA5/NCEP de 1965, declinación IGRF-14, 38 derivadores satelitales reales de NOAA AOML y batimetría GMRT a ~245 m.
+        </p>
+
+        <div class="honesty-banner" role="note">
+          <span class="honesty-tag" data-i18n="honesty_tag">ALCANCE HONESTAMENTE ACOTADO</span>
+          <p data-i18n="honesty_body">
+            Este análisis <strong>no es una detección física del avión</strong>. Demuestra cuantitativamente por qué las búsquedas previas dejaron intacta la zona profunda más probable y pone a disposición código abierto y coordenadas auditables, construidos sobre el archivo y las expediciones que las familias y la Fundación TC-48 hicieron públicos.
+          </p>
+        </div>
+
+        <div class="kpi-grid" id="hero-kpis" aria-live="polite">
+          <article class="kpi-card">
+            <span class="kpi-value" id="kpi-m5">—</span>
+            <span class="kpi-label" data-i18n="kpi_m5_label">Error histórico en MIKE 5</span>
+            <span class="kpi-sub" data-i18n="kpi_m5_sub">38,07 MN al SE en cartas FLIP 1965 vs. Panorama 1968</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value" id="kpi-missed">—</span>
+            <span class="kpi-label" data-i18n="kpi_missed_label">Probabilidad marítima sin sonar</span>
+            <span class="kpi-sub" data-i18n="kpi_missed_sub">El 97% de 2015–2018 operó en plataforma &lt;200 m</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value" id="kpi-deep">—</span>
+            <span class="kpi-label" data-i18n="kpi_deep_label">Masa posterior en aguas &gt;200 m</span>
+            <span class="kpi-sub" data-i18n="kpi_deep_sub">Sobre el talud y cuenca bajo MIKE ROUTE real</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-value" id="kpi-top3">—</span>
+            <span class="kpi-label" data-i18n="kpi_top3_label">Concentrado en 3 cajas disjuntas</span>
+            <span class="kpi-sub" data-i18n="kpi_top3_sub">Corredores prioritarios P1–P3 sin barrido previo</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MAP EXPLORABLE -->
+    <section id="mapa" class="section-map">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="map_kicker">01 · ATLAS INTERACTIVO</p>
+            <h2 class="section-title" data-i18n="map_title">Explorá el corredor Caribe–Talamanca capa por capa</h2>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn-outline" id="btn-dl-kml" data-i18n="btn_kml">Descargar P1–P3 (.kml)</button>
+            <button type="button" class="btn-outline" id="btn-dl-geojson" data-i18n="btn_geojson">Descargar (.geojson)</button>
+          </div>
+        </div>
+
+        <!-- 5 Guided Story Views -->
+        <div class="preset-bar" role="tablist" aria-label="Vistas guiadas del mapa">
+          <button type="button" class="preset-btn" data-preset="mike5" role="tab" aria-selected="false">
+            <span class="preset-num">01</span>
+            <span data-i18n="preset_1">Error MIKE 5</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="trap200" role="tab" aria-selected="false">
+            <span class="preset-num">02</span>
+            <span data-i18n="preset_2">Trampa 200 m</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="drifters" role="tab" aria-selected="false">
+            <span class="preset-num">03</span>
+            <span data-i18n="preset_3">Boyas 2017 vs. 1965</span>
+          </button>
+          <button type="button" class="preset-btn active" data-preset="priority" role="tab" aria-selected="true">
+            <span class="preset-num">04</span>
+            <span data-i18n="preset_4">Cajas P1–P3</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="land" role="tab" aria-selected="false">
+            <span class="preset-num">05</span>
+            <span data-i18n="preset_5">Sensibilidad Selva (S7)</span>
+          </button>
+        </div>
+
+        <p class="preset-caption" id="preset-caption"></p>
+
+        <!-- Dynamic Scenario Switcher Bar -->
+        <div class="scenario-strip" id="scenario-strip">
+          <div class="scenario-head">
+            <span class="strip-label" data-i18n="scenario_label">Hipótesis activa (heatmap):</span>
+            <div class="scenario-pills" id="scenario-pills"></div>
+          </div>
+          <div class="scenario-metrics" id="scenario-metrics"></div>
+        </div>
+
+        <!-- Dynamic Drifter 2017 Time Player (visible on preset 3 or when drifters enabled) -->
+        <div class="drifter-player hidden" id="drifter-player">
+          <div class="player-controls">
+            <button type="button" class="btn-play" id="btn-drifter-play">▶ <span data-i18n="play_label">Reproducir</span></button>
+            <button type="button" class="btn-chip" id="btn-drifter-125" data-i18n="jump_125">Saltar a 125 h (5,2 d · Dodge County)</button>
+            <span class="player-clock" id="drifter-clock">0 h (0,0 d)</span>
+          </div>
+          <div class="player-slider-wrap">
+            <input type="range" id="drifter-slider" min="0" max="235" step="1" value="125" aria-label="Horas desde lanzamiento del 31 de octubre de 2017" />
+            <div class="player-ticks">
+              <span>0 h (31/10)</span>
+              <span class="tick-mark">125 h (5,2 d · hallazgos 1965)</span>
+              <span>179 h (#400 → 80,55°W)</span>
+              <span>235 h</span>
+            </div>
+          </div>
+          <div class="drifter-readout" id="drifter-readout"></div>
+        </div>
+
+        <!-- Map Container + Controls -->
+        <div class="map-shell">
+          <div id="leaflet-map" class="map-canvas" role="application" aria-label="Mapa interactivo forense del TC-48"></div>
+
+          <!-- Top-right collapsible Layer & Basemap Controls -->
+          <div class="map-panel" id="map-panel">
+            <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="true">
+              <span data-i18n="layers_title">Capas y mapa base</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="panel-body" id="panel-body">
+              <div class="basemap-row" role="group" aria-label="Mapa base">
+                <button type="button" class="base-btn active" data-base="dark" data-i18n="base_dark">Oscuro</button>
+                <button type="button" class="base-btn" data-base="ocean" data-i18n="base_ocean">Océano</button>
+                <button type="button" class="base-btn" data-base="satellite" data-i18n="base_sat">Satelital</button>
+              </div>
+              <div class="layer-list" id="layer-list"></div>
+            </div>
+          </div>
+
+          <!-- Bottom-left Live Cursor/Tap Inspector HUD -->
+          <div class="inspector-hud" id="inspector-hud">
+            <div class="hud-title" data-i18n="hud_hint">Mové el cursor o tocá el mapa para inspeccionar profundidad GMRT y desvío</div>
+            <div class="hud-grid" id="hud-grid"></div>
+          </div>
+        </div>
+
+        <!-- Quick Legend Bar -->
+        <div class="map-legend">
+          <span><i class="sw sw-aqua"></i> <span data-i18n="leg_mike_real">MIKE ROUTE real (FLIP 1965)</span></span>
+          <span><i class="sw sw-orange-dash"></i> <span data-i18n="leg_mike_myth">Ruta con M-5 mito (1968)</span></span>
+          <span><i class="sw sw-gold"></i> <span data-i18n="leg_iso200">Isobata 200 m (GMRT)</span></span>
+          <span><i class="sw sw-exp"></i> <span data-i18n="leg_exp">Sonar 2015–2018 (Exp. 1–4)</span></span>
+          <span><i class="sw sw-pbox"></i> <span data-i18n="leg_pbox">Cajas prioritarias P1–P3</span></span>
+          <span><i class="sw sw-red-dia"></i> <span data-i18n="leg_debris">Restos 7–8/11/1965</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: UNIFIED ZULU TIMELINE -->
+    <section id="cronologia" class="section-paper">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="tl_kicker">02 · CRONOLOGÍA UNIFICADA</p>
+            <h2 class="section-title" data-i18n="tl_title">76 minutos en Zulú: fin del corrimiento de 1 hora</h2>
+            <p class="section-sub" data-i18n="tl_sub">
+              Cambiá el huso horario para ver exactamente los mismos registros primarios en UTC (Zulú), Panamá (EST, UTC−5) o Costa Rica (CST, UTC−6). La aparente brecha con la declaración del capitán Álvaro Protti (LACSA 616) desaparece al alinear ambos husos.
+            </p>
+          </div>
+          <div class="tz-switch" role="group" aria-label="Huso horario">
+            <button type="button" class="tz-btn active" data-tz="utc">Zulú (UTC)</button>
+            <button type="button" class="tz-btn" data-tz="panama_est">Panamá (UTC−5)</button>
+            <button type="button" class="tz-btn" data-tz="costa_rica_cst">Costa Rica (UTC−6)</button>
+          </div>
+        </div>
+
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AERODYNAMICS VS TALAMANCA -->
+    <section id="aerodinamica" class="section-paper section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="aero_kicker">03 · AERODINÁMICA C-54G Y RELIEVE</p>
+            <h2 class="section-title" data-i18n="aero_title">Descenso forzado con 2 motores frente a la pared de Talamanca</h2>
+            <p class="section-sub" data-i18n="aero_sub">
+              Las comunicaciones primarias reportan incendio en un motor (#3 en 5619 kHz; #4/derecho en la declaración de Protti). La Orden OC65-58A (p. 3) documenta que no estaban cumplidos los boletines obligatorios contra incendios (B.S. 33, 47, 55, 60, 66–68), por lo que la pérdida secundaria de un segundo motor es una hipótesis técnica plausible — no un hecho confirmado. Por eso el modelo evalúa ambas ramas: con 2 motores fuera (~155–220 fpm) el avión no supera la cordillera; con 3 motores sanos, Talamanca sigue siendo aerodinámicamente alcanzable.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col-wide">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h3 data-i18n="profile_chart_title">Perfil de altitud vs. relieve real ETOPO 2022 (M-5 → Sixaola → Fila Matama → El Coco)</h3>
+              <span class="chart-hint" data-i18n="profile_hint">Pasá el cursor o tocá el gráfico para inspeccionar cada milla náutica</span>
+            </div>
+            <div id="profile-svg-wrap" class="svg-wrap"></div>
+            <div class="profile-readout" id="profile-readout"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h3 data-i18n="mc_chart_title">Monte Carlo C-54G (12.000 vuelos · vientos reales 3/11/1965)</h3>
+            </div>
+            <div id="mc-outcomes" class="mc-outcomes"></div>
+            <p class="micro-note" data-i18n="mc_note">
+              Se muestran por separado todo terreno ≥400 m (incluyendo estribaciones costeras) y Talamanca interior (≤83,10°W, ≥400 m).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE 200-METER TRAP & DRIFT VALIDATION -->
+    <section id="sonar" class="section-navy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="sonar_kicker">04 · BATIMETRÍA GMRT Y DERIVA 1965</p>
+            <h2 class="section-title" data-i18n="sonar_title">La trampa de los 200 metros y por qué encalla la plataforma somera</h2>
+            <p class="section-sub" data-i18n="sonar_sub">
+              El sonar lateral remolcado disponible en 2015–2018 (EdgeTech, techo ~200 m) restringió el 97% del barrido a la plataforma costera (profundidad mediana 33 m). Al mismo tiempo, bajo los vientos reales del NNO de noviembre de 1965, entre el 72% y el 86% de las partículas lanzadas desde esa plataforma encallan en la costa antes de llegar al cinturón del USS Dodge County.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="chart-card dark-card">
+            <div class="chart-card-head">
+              <h3 data-i18n="hist_title">Distribución batimétrica del posterior marítimo (0–2.800 m)</h3>
+              <span class="chart-hint" id="hist-readout" data-i18n="hist_hint">Tocá una barra para ver el detalle por profundidad</span>
+            </div>
+            <div id="hist-svg-wrap" class="svg-wrap"></div>
+          </div>
+
+          <div class="chart-card dark-card">
+            <div class="chart-card-head split-head">
+              <h3 data-i18n="drift_val_title">Validación directa 3–8/11/1965 por zona candidata</h3>
+              <div class="regime-switch" role="group" aria-label="Régimen de deriva">
+                <button type="button" class="reg-btn active" data-regime="MaeWest_1965" data-i18n="reg_vest">Chalecos 1965</button>
+                <button type="button" class="reg-btn" data-regime="Drogued_10m" data-i18n="reg_drog">Pollera 10 m</button>
+              </div>
+            </div>
+            <div id="drift-bars" class="drift-bars"></div>
+            <p class="micro-note" data-i18n="drift_note">
+              Encallamiento y posiciones a flote se reportan estrictamente separados (sin promedios bimodales).
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap dark-table-wrap">
+          <h3 class="sub-heading" data-i18n="exp_table_title">Auditoría batimétrica de las 4 campañas de sonar (Fundación TC-48, 2015–2018)</h3>
+          <div class="table-scroll">
+            <table class="data-table dark-table" id="expedition-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_campaign">Campaña</th>
+                  <th data-i18n="th_area">Área pub. / georref.</th>
+                  <th data-i18n="th_depth">Prof. mediana (GMRT)</th>
+                  <th data-i18n="th_lt200">% &lt;200 m</th>
+                  <th data-i18n="th_xt">Desvío vs. MIKE ROUTE</th>
+                  <th data-i18n="th_cap">Masa posterior capturada</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRIORITY BOXES & SENSITIVITY -->
+    <section id="corredores" class="section-paper">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="prio_kicker">05 · PLAN PRIORITARIO Y ROBUSTEZ</p>
+            <h2 class="section-title" data-i18n="prio_title">Corredores disjuntos sin sonar y sensibilidad Mar vs. Selva</h2>
+            <p class="section-sub" data-i18n="prio_sub">
+              Hacé click en cualquier corredor para enfocarlo en el mapa. En los cinco escenarios marítimos rivales (S1–S5), entre el 88,1% y el 99,9% de la probabilidad quedó fuera del sonar 2015–2018.
+            </p>
+          </div>
+        </div>
+
+        <div class="prio-grid" id="prio-cards"></div>
+
+        <div class="two-col" style="margin-top: 2rem;">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h3 data-i18n="sens_title">Robustez ante hipótesis rivales (S1–S6)</h3>
+            </div>
+            <div id="sens-bars" class="sens-bars"></div>
+          </div>
+
+          <div class="chart-card land-card">
+            <div class="chart-card-head">
+              <h3 data-i18n="land_title">¿Y la hipótesis terrestre en Talamanca (S7)?</h3>
+            </div>
+            <p data-i18n="land_p1">
+              Este análisis <strong>no invalida las búsquedas terrestres</strong> en Talamanca, donde el dosel selvático y la topografía hacen que hallar restos sea extremadamente difícil. La probabilidad de alcanzar la cordillera depende directamente del escenario de motores y del peso asignado a los hallazgos marítimos:
+            </p>
+            <ul class="clean-list" data-i18n-list="land_bullets">
+              <li><strong>Dependencia de motores:</strong> bajo la hipótesis de 2 motores inoperativos solo el 0,28% alcanza Talamanca interior (≥400 m), pero si el avión conservó <strong>3 motores operativos</strong> sube a <strong>14,65%</strong> interior (21,13% en todo terreno ≥400 m).</li>
+              <li><strong>Si se asigna 0% de peso a los hallazgos del mar (S7):</strong> el posterior terrestre se concentra entre Sixaola, Valle La Estrella y Fila de Matama (elevación media 321 m), coherente con el área donde se enfocaron las +34 expediciones en tierra.</li>
+              <li><strong>Tensiones abiertas:</strong> los testimonios formales de Sixaola y Penshurst (10:00–11:00 a.m.) se superponen en horario con los vuelos SAR USAF de <strong>C-130 y SC-54D Rescuemaster</strong> (célula C-54 idéntica), mientras en el mar sigue documentado el pasaporte #13.176 de Pereyra en el <em>USS Dodge County</em>. Lo que aporta este trabajo es mostrar que la alternativa marítima profunda (400–1.800 m) <strong>todavía no fue barrida</strong>.</li>
+            </ul>
+            <button type="button" class="btn-outline dark-outline" id="btn-jump-s7" data-i18n="btn_view_s7">Ver escenario S7 y testigos en el mapa ↑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONFLICTS, LIMITATIONS & CREDITS -->
+    <section id="limites" class="section-footer">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <p class="section-kicker" data-i18n="lim_kicker">06 · TRANSPARENCIA METODOLÓGICA</p>
+            <h2 class="section-title" data-i18n="lim_title">Conflictos abiertos y limitaciones conocidas</h2>
+            <ul class="limits-list" id="limits-list"></ul>
+          </div>
+
+          <div class="credits-box">
+            <p class="section-kicker" data-i18n="cred_kicker">RECONOCIMIENTO Y REPRODUCIBILIDAD</p>
+            <h3 data-i18n="cred_title">Construido sobre 60 años de búsqueda y datos abiertos</h3>
+            <p data-i18n="cred_p1">
+              Este trabajo no habría sido posible sin la perseverancia de las familias de los 68 tripulantes y cadetes del TC-48 y de la <strong>Fundación TC-48</strong> al digitalizar y publicar bitácoras navales, declaraciones y mapas de expediciones, ni sin los equipos de búsqueda terrestre en Costa Rica y Panamá.
+            </p>
+            <p data-i18n="cred_p2">
+              Todos los cálculos, figuras y este archivo web se regeneran en un solo comando desde 11 conjuntos públicos (Open-Meteo ERA5, NOAA PSL NCEP/NCAR, NOAA AOML GDP, NOAA ETOPO 2022, Lamont-Doherty GMRT, NOAA NCEI Multibeam y Natural Earth) verificados por SHA-256 canónico, sin claves API.
+            </p>
+            <pre class="code-box"><code>git clone https://github.com/haraldshaw/tc-48.git
+cd tc-48 &amp;&amp; python3 -m venv .venv
+./scripts/py.sh -m pip install -r requirements.txt
+./scripts/py.sh -m analysis.run
+./scripts/py.sh -m pytest -v analysis/</code></pre>
+            <div class="footer-links">
+              <a href="https://github.com/haraldshaw/tc-48" target="_blank" rel="noopener noreferrer" data-i18n="link_repo">Repositorio GitHub ↗</a>
+              <a href="https://github.com/haraldshaw/tc-48/blob/main/METHODOLOGY.md" target="_blank" rel="noopener noreferrer" data-i18n="link_meth">Metodología completa ↗</a>
+              <a href="https://github.com/haraldshaw/tc-48/blob/main/results/sources.sha256" target="_blank" rel="noopener noreferrer" data-i18n="link_sha">Manifiesto SHA-256 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="colophon" data-i18n="colophon">
+          En memoria de las 68 personas a bordo del Douglas C-54G TC-48 (3 de noviembre de 1965) · Licencia MIT · Datos públicos verificados.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
