@@ -6,13 +6,16 @@ import base64
 import json
 from pathlib import Path
 from typing import Dict, List
+from xml.sax.saxutils import escape as xml_escape
 
 import contourpy
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from PIL import Image
+from pyproj import Geod
 from shapely.geometry import LineString, MultiPolygon, Polygon, box as shapely_box
+from shapely.ops import unary_union
 
 from analysis.coverage import ExpeditionBox
 from analysis.drift import DriftInversionResult
@@ -70,7 +73,9 @@ def _poly_to_latlon_rings(geom) -> List[List[List[float]]]:
     return rings
 
 
-def _extract_isobath_lines(gmrt: ElevationGrid, depth_m: float, simplify_deg: float = 0.0025, min_pts: int = 12) -> List[List[List[float]]]:
+def _extract_isobath_lines(
+    gmrt: ElevationGrid, depth_m: float, simplify_deg: float = 0.0025, min_pts: int = 12
+) -> List[List[List[float]]]:
     """Extract simplified bathymetric contour lines (lat, lon) directly from GMRT (~245 m)."""
     la_m = (gmrt.lats >= 8.72) & (gmrt.lats <= 10.42)
     lo_m = (gmrt.lons >= -83.48) & (gmrt.lons <= -79.55)
@@ -93,7 +98,7 @@ def _extract_isobath_lines(gmrt: ElevationGrid, depth_m: float, simplify_deg: fl
 
 
 def _render_scenario_overlay(grid: np.ndarray, out_path: Path, land_style: bool = False) -> None:
-    """Render an exact WGS-84 transparent RGBA heatmap PNG (upsampled 2x for smooth web display)."""
+    """Render an exact WGS-84 transparent RGBA heatmap PNG (upsampled 3x to 483x243 px for smooth web display)."""
     g = np.asarray(grid, dtype=float)
     peak = max(float(np.nanmax(g)), 1e-12)
     norm = np.clip(g / peak, 0.0, 1.0)
@@ -112,11 +117,9 @@ def _render_scenario_overlay(grid: np.ndarray, out_path: Path, land_style: bool 
         thresh = 0.03
 
     rgba = cmap(norm)
-    # Smooth alpha ramp starting cleanly at threshold so low-density periphery fades naturally
     scaled = np.maximum((norm - thresh) / (1.0 - thresh), 0.0)
     alpha = np.where(norm <= thresh, 0.0, np.clip((scaled ** 0.72) * 0.86 + 0.10, 0.0, 0.88))
     rgba[..., 3] = alpha
-    # Flip vertically so row 0 is north (Leaflet ImageOverlay expects north-up image!)
     img_arr = np.round(rgba[::-1, :, :] * 255.0).astype(np.uint8)
     im = Image.fromarray(img_arr, mode="RGBA")
     im = im.resize((img_arr.shape[1] * 3, img_arr.shape[0] * 3), resample=Image.Resampling.BILINEAR)
@@ -172,6 +175,43 @@ def _depth_histogram_data(syn: BayesianResult) -> List[dict]:
     ]
 
 
+def format_priority_kml(priority_boxes: List[dict]) -> str:
+    """Reference XML-escaped KML generator matching docs/app.js exportPriorityKML()."""
+    placemarks = []
+    for b in priority_boxes[:3]:
+        bid = str(b["box_id"]).split("_")[0]
+        coords = " ".join(
+            [
+                f"{b['lon_min']},{b['lat_min']},0",
+                f"{b['lon_max']},{b['lat_min']},0",
+                f"{b['lon_max']},{b['lat_max']},0",
+                f"{b['lon_min']},{b['lat_max']},0",
+                f"{b['lon_min']},{b['lat_min']},0",
+            ]
+        )
+        name = xml_escape(f"{bid} ({float(b['posterior_mass_pct']):.2f}%)")
+        desc = xml_escape(
+            f"{b['label']} | Median depth: {round(float(b['depth_median_m']))} m | "
+            f"Area: {round(float(b['unscanned_area_km2']))} km2 | Asset: {b['required_asset_class']}"
+        )
+        placemarks.append(
+            f"    <Placemark>\n"
+            f"      <name>{name}</name>\n"
+            f"      <description>{desc}</description>\n"
+            f"      <Polygon><outerBoundaryIs><LinearRing><coordinates>{coords}</coordinates></LinearRing></outerBoundaryIs></Polygon>\n"
+            f"    </Placemark>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<kml xmlns="http://www.opengis.net/kml/2.2">\n'
+        "  <Document>\n"
+        "    <name>TC-48 (1965) Unscanned Priority Corridors P1-P3</name>\n"
+        + "\n".join(placemarks)
+        + "\n  </Document>\n"
+        "</kml>\n"
+    )
+
+
 def export_web_bundle(
     *,
     mike_df: pd.DataFrame,
@@ -196,19 +236,20 @@ def export_web_bundle(
     target.mkdir(parents=True, exist_ok=True)
 
     # 1. Render all 7 RGBA scenario overlays (S1-S6 sea, S7 land-only)
-    scenario_keys = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]
-    for sk in scenario_keys:
+    for sk in ("S1", "S2", "S3", "S4", "S5", "S6", "S7"):
         _render_scenario_overlay(
             syn.scenario_grids[sk],
             target / f"overlay_{sk}.png",
             land_style=(sk == "S7"),
         )
 
-    # 2. Compact 81x161 base64 inspector rasters (elevation/depth m, S1 normalized 0..255, scanned % 0..100)
+    # 2. Compact 81x161 base64 inspector rasters:
+    #    z_m_i16 (1 m), s1_u8 (0..255), scan_u8 (fractional 0..100%), sea_u8 (0=land/Pacific, 1=Caribbean sea)
     z_i16 = np.clip(np.round(np.nan_to_num(syn.z_m, nan=0.0)), -32000, 32000).astype("<i2")
     s1_peak = max(float(syn.posterior_sea_baseline.max()), 1e-12)
     s1_u8 = np.clip(np.round(255.0 * syn.posterior_sea_baseline / s1_peak), 0, 255).astype(np.uint8)
-    scan_u8 = np.clip(np.round(100.0 * syn.scanned_mask.astype(float)), 0, 100).astype(np.uint8)
+    scan_u8 = np.clip(np.round(100.0 * syn.scanned_frac), 0, 100).astype(np.uint8)
+    sea_u8 = syn.sea_mask.astype(np.uint8)
 
     dlat = float(syn.lats[1] - syn.lats[0])
     dlon = float(syn.lons[1] - syn.lons[0])
@@ -223,7 +264,7 @@ def export_web_bundle(
     la_m1, lo_m1 = geodesic_line(*HOWARD, *M5_MYTH, 45)
     la_m2, lo_m2 = geodesic_line(*M5_MYTH, *LIMON, 45)
 
-    # 4. Expeditions with polygons + exact coverage metrics
+    # 4. Expeditions with polygons + exact coverage metrics + true WGS-84 geodesic union area
     cov_map = cov_df.set_index("expedition")
     exp_list = []
     for b in boxes:
@@ -248,6 +289,24 @@ def export_web_bundle(
                 "rings": _poly_to_latlon_rings(b.polygon),
             }
         )
+
+    if boxes and "ALL_EXP_1_4" in cov_map.index:
+        all_exp_row = cov_map.loc["ALL_EXP_1_4"]
+        total_captured_pct = round(float(all_exp_row["captured_posterior_pct"]), 2)
+        exp_median_depth_m = round(float(all_exp_row["depth_median_m"]), 1)
+        exp_pct_lt200m = round(float(all_exp_row["pct_area_under_200m"]), 1)
+        exp_published_ha = round(float(all_exp_row["published_ha"]), 0)
+        exp_georef_sum_ha = round(float(all_exp_row["georef_polygon_ha"]), 1)
+        geod = Geod(ellps="WGS84")
+        union_poly = unary_union([b.polygon for b in boxes])
+        exp_georef_union_ha = round(abs(geod.geometry_area_perimeter(union_poly)[0]) / 1e4, 1)
+    else:
+        total_captured_pct = 0.0
+        exp_median_depth_m = 0.0
+        exp_pct_lt200m = 0.0
+        exp_published_ha = 0.0
+        exp_georef_sum_ha = 0.0
+        exp_georef_union_ha = 0.0
 
     # 5. All 3 Oct 31, 2017 NOAA drifters hourly tracks
     bench_tc = bench_df[bench_df["category"] == "TC48_Oct31_2017_NOAA_Drifter"].set_index("drifter_id")
@@ -324,33 +383,26 @@ def export_web_bundle(
     coast_clip = land_geom.intersection(clip_coast).simplify(0.004, preserve_topology=True)
     coast_rings = _poly_to_latlon_rings(coast_clip)
 
-    # 9. ERA5 Nov 3-9 hourly series over Cahuita-Bocas corridor (stations 1..3)
-    rain_hr = era5.precip_mm[1:4, :168].mean(axis=0)
-    spd10_kt = np.hypot(era5.u10[1:4, :168].mean(axis=0), era5.v10[1:4, :168].mean(axis=0)) * MS_TO_KT
-    _, _, w850_kt, d850_deg = ncep.wind_at(9.75, -82.45, 850.0, 12.0)
-    _, _, w700_kt, d700_deg = ncep.wind_at(9.75, -82.45, 700.0, 12.0)
-    om500 = ncep.omega_at(9.75, -82.45, 500.0, 12.0)
-
-    # 10. Backward surface drift summary metrics
+    # 9. Backward surface drift summary metrics
     surf_m = drift.backward_regime == "surface_debris"
     bwd_lat = drift.backward_origins_lat[surf_m]
     bwd_lon = drift.backward_origins_lon[surf_m]
     bwd_cf = drift.backward_coastal_contact_frac[surf_m]
 
-    all_exp_row = cov_map.loc["ALL_EXP_1_4"]
     s1_row = syn.sensitivity_table.iloc[0]
     rad = semaphore_radar_cutoff()
 
     bundle = {
         "meta": {
-            "total_captured_pct": round(float(all_exp_row["captured_posterior_pct"]), 2),
-            "total_missed_pct": round(100.0 - float(all_exp_row["captured_posterior_pct"]), 2),
+            "total_captured_pct": total_captured_pct,
+            "total_missed_pct": round(100.0 - total_captured_pct, 2),
             "top3_priority_pct": round(float(syn.priority_boxes.iloc[:3]["posterior_mass_pct"].sum()), 2),
             "deep_gt200m_pct": round(float(s1_row["deep_water_gt200m_pct"]), 2),
-            "exp_median_depth_m": round(float(all_exp_row["depth_median_m"]), 1),
-            "exp_pct_lt200m": round(float(all_exp_row["pct_area_under_200m"]), 1),
-            "exp_published_ha": round(float(all_exp_row["published_ha"]), 0),
-            "exp_georef_ha": round(float(all_exp_row["georef_polygon_ha"]), 1),
+            "exp_median_depth_m": exp_median_depth_m,
+            "exp_pct_lt200m": exp_pct_lt200m,
+            "exp_published_ha": exp_published_ha,
+            "exp_georef_sum_ha": exp_georef_sum_ha,
+            "exp_georef_union_ha": exp_georef_union_ha,
             "decl_howard_deg": round(float(declination_1965(*HOWARD, alt_km=0.0)), 2),
             "decl_limon_deg": round(float(declination_1965(*LIMON, alt_km=0.0)), 2),
             "mike5_offset_nm": round(float(mike_df.iloc[1]["offset_from_flip_nm"]), 2),
@@ -385,7 +437,10 @@ def export_web_bundle(
         "routes": {
             "mike_real_tbg_m5": [[round(float(la), 4), round(float(lo), 4)] for la, lo in zip(la_r1, lo_r1)],
             "mike_real_m5_limon": [[round(float(la), 4), round(float(lo), 4)] for la, lo in zip(la_r2, lo_r2)],
-            "mike_myth": [[round(float(la), 4), round(float(lo), 4)] for la, lo in zip(np.concatenate([la_m1, la_m2[1:]]), np.concatenate([lo_m1, lo_m2[1:]]))],
+            "mike_myth": [
+                [round(float(la), 4), round(float(lo), 4)]
+                for la, lo in zip(np.concatenate([la_m1, la_m2[1:]]), np.concatenate([lo_m1, lo_m2[1:]]))
+            ],
         },
         "mike5_comparison": _df_records(mike_df),
         "timeline": _df_records(pd.read_csv(DATA / "archive_timeline.csv")),
@@ -393,9 +448,7 @@ def export_web_bundle(
         "elevation_profile": _elevation_profile_data(etopo),
         "expeditions": exp_list,
         "priority_boxes": _df_records(syn.priority_boxes),
-        "sensitivity": [
-            {"key": f"S{i + 1}", **row} for i, row in enumerate(_df_records(syn.sensitivity_table))
-        ],
+        "sensitivity": [{"key": f"S{i + 1}", **row} for i, row in enumerate(_df_records(syn.sensitivity_table))],
         "depth_histogram": _depth_histogram_data(syn),
         "recoveries": recoveries,
         "witnesses": _df_records(pd.read_csv(DATA / "witnesses_1965.csv")),
@@ -403,21 +456,6 @@ def export_web_bundle(
         "drifters_2017": drifters_2017,
         "drift_forward": _df_records(drift.forward_validation),
         "backward_plumes": plumes,
-        "weather": {
-            "stations": _df_records(wx_df),
-            "cahuita_bocas_hourly": {
-                "hours": [int(i) for i in range(168)],
-                "rain_mm_hr": [round(float(x), 2) for x in rain_hr],
-                "wind10_kt": [round(float(x), 2) for x in spd10_kt],
-            },
-            "upper_air_nov3_12z": {
-                "w850_kt": round(float(w850_kt), 1),
-                "d850_deg": round(float(d850_deg), 0),
-                "w700_kt": round(float(w700_kt), 1),
-                "d700_deg": round(float(d700_deg), 0),
-                "omega500_pa_s": round(float(om500), 3),
-            },
-        },
         "isobaths": {
             "d200m": _extract_isobath_lines(gmrt, 200.0, simplify_deg=0.0025, min_pts=10),
             "d1000m": _extract_isobath_lines(gmrt, 1000.0, simplify_deg=0.0035, min_pts=10),
@@ -435,6 +473,7 @@ def export_web_bundle(
             "z_m_i16_b64": base64.b64encode(z_i16.tobytes()).decode("ascii"),
             "s1_u8_b64": base64.b64encode(s1_u8.tobytes()).decode("ascii"),
             "scan_u8_b64": base64.b64encode(scan_u8.tobytes()).decode("ascii"),
+            "sea_u8_b64": base64.b64encode(sea_u8.tobytes()).decode("ascii"),
         },
     }
 

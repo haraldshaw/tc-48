@@ -55,7 +55,7 @@
         <div class="honesty-banner" role="note">
           <span class="honesty-tag" data-i18n="honesty_tag">ALCANCE HONESTAMENTE ACOTADO</span>
           <p data-i18n="honesty_body">
-            Este análisis <strong>no es una detección física del avión</strong>. Demuestra cuantitativamente por qué las búsquedas previas dejaron intacta la zona profunda más probable y pone a disposición código abierto y coordenadas auditables, construidos sobre el archivo y las expediciones que las familias y la Fundación TC-48 hicieron públicos.
+            Este análisis <strong>no es una detección física del avión</strong> ni invalida las búsquedas en tierra. Aporta un mapa abierto y auditable que muestra qué sectores marítimos profundos nunca fueron barridos, construido sobre el archivo y las expediciones que las familias y la Fundación TC-48 hicieron públicos.
           </p>
         </div>
 
@@ -143,13 +143,14 @@
           <div class="player-slider-wrap">
             <input type="range" id="drifter-slider" min="0" max="235" step="1" value="125" aria-label="Horas desde lanzamiento del 31 de octubre de 2017" />
             <div class="player-ticks">
-              <span>0 h (31/10)</span>
-              <span class="tick-mark">125 h (5,2 d · hallazgos 1965)</span>
-              <span>179 h (#400 → 80,55°W)</span>
-              <span>235 h</span>
+              <span data-i18n="tick_0">0 h (31/10)</span>
+              <span class="tick-mark" data-i18n="tick_125">125 h (5,2 d · hallazgos 1965)</span>
+              <span data-i18n="tick_179">179 h (#400 → 80,55°W)</span>
+              <span data-i18n="tick_235">235 h</span>
             </div>
           </div>
           <div class="drifter-readout" id="drifter-readout"></div>
+          <div class="micro-note" id="drifter-clim-note" style="margin-top:0;color:var(--grey);"></div>
         </div>
 
         <!-- Map Container + Controls -->
@@ -203,9 +204,9 @@
             </p>
           </div>
           <div class="tz-switch" role="group" aria-label="Huso horario">
-            <button type="button" class="tz-btn active" data-tz="utc">Zulú (UTC)</button>
-            <button type="button" class="tz-btn" data-tz="panama_est">Panamá (UTC−5)</button>
-            <button type="button" class="tz-btn" data-tz="costa_rica_cst">Costa Rica (UTC−6)</button>
+            <button type="button" class="tz-btn active" data-tz="utc" data-i18n="tz_utc">Zulú (UTC)</button>
+            <button type="button" class="tz-btn" data-tz="panama_est" data-i18n="tz_pan">Panamá (UTC−5)</button>
+            <button type="button" class="tz-btn" data-tz="costa_rica_cst" data-i18n="tz_cr">Costa Rica (UTC−6)</button>
           </div>
         </div>
 
@@ -303,6 +304,7 @@
               <tbody></tbody>
             </table>
           </div>
+          <p class="micro-note" id="exp-table-footnote" style="color:var(--grey);"></p>
         </div>
       </div>
     </section>

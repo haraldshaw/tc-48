@@ -36,6 +36,7 @@ class BayesianResult:
     z_m: np.ndarray  # (ny, nx) elevation/bathymetry meters
     sea_mask: np.ndarray  # (ny, nx) bool Caribbean ocean
     scanned_mask: np.ndarray  # (ny, nx) bool Fundacion TC-48 2015-2018
+    scanned_frac: np.ndarray  # (ny, nx) float 0..1 fractional sonar overlap
     p_flight: np.ndarray  # (ny, nx) normalized
     p_drift: np.ndarray  # (ny, nx) normalized on sea
     p_radio: np.ndarray  # (ny, nx) soft VHF/Protti likelihood
@@ -350,6 +351,7 @@ def build_bayesian_synthesis(
         z_m=z_m,
         sea_mask=sea_mask,
         scanned_mask=scanned_mask,
+        scanned_frac=scanned_frac,
         p_flight=p_flight,
         p_drift=k_drift_surf,
         p_radio=p_radio,

@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import base64
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
+from PIL import Image
 from scipy.io import netcdf_file
 from shapely.geometry import box as shapely_box
 
@@ -24,7 +27,8 @@ from analysis.fetch import DOCS_DATA, FIGURES, RESULTS, ROOT, SOURCES, UpstreamD
 from analysis.kinematics import mike5_audit, simulate_c54_trajectories, summarize_flight_outcomes
 from analysis.synthesis import build_bayesian_synthesis
 from analysis.terrain import load_etopo, load_gmrt, load_land_geometry
-from analysis.weather import load_era5, load_ncep_upper_air
+from analysis.weather import load_era5, load_ncep_upper_air, summarize_nov3_weather
+from analysis.web_export import export_web_bundle, format_priority_kml
 
 
 def test_manifest_verifies_cached_files_fail_closed():
@@ -239,7 +243,7 @@ def test_tables_consistent_disjoint_and_probability_conserved():
 
 
 def test_web_bundle_exists_and_matches_verified_tables():
-    """Interactive docs/ web assets & data/tc48_web.json must stay 100% synced with verified CSV outputs."""
+    """Interactive docs/ web assets, overlays, inspector rasters, KML XML, and tables must stay synced."""
     docs = ROOT / "docs"
     for fn in ("index.html", "styles.css", "app.js", ".nojekyll"):
         p = docs / fn
@@ -249,19 +253,96 @@ def test_web_bundle_exists_and_matches_verified_tables():
     assert bundle_path.exists() and bundle_path.stat().st_size > 50_000
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
 
+    # Verify all 7 scenario RGBA PNGs are valid 483x243 images with transparency
     for sk in ("S1", "S2", "S3", "S4", "S5", "S6", "S7"):
         ov = DOCS_DATA / f"overlay_{sk}.png"
         assert ov.exists() and ov.stat().st_size > 5_000
+        with Image.open(ov) as im:
+            assert im.mode == "RGBA" and im.size == (483, 243)
 
+    # Full table parity against committed CSVs
     cov = pd.read_csv(RESULTS / "sonar_coverage_audit.csv")
     prio = pd.read_csv(RESULTS / "priority_search_boxes.csv")
+    sens = pd.read_csv(RESULTS / "model_sensitivity.csv")
+    fl = pd.read_csv(RESULTS / "flight_branch_outcomes.csv")
+    fv = pd.read_csv(RESULTS / "drift_forward_validation.csv")
     cap_cov = float(cov.loc[cov["expedition"] == "ALL_EXP_1_4", "captured_posterior_pct"].iloc[0])
     top3 = float(prio.iloc[:3]["posterior_mass_pct"].sum())
     assert abs(bundle["meta"]["total_captured_pct"] - cap_cov) < 0.02
     assert abs(bundle["meta"]["top3_priority_pct"] - top3) < 0.02
+    assert bundle["meta"]["exp_georef_union_ha"] < bundle["meta"]["exp_georef_sum_ha"]
     assert len(bundle["drifters_2017"]) == 3
     assert len(bundle["expeditions"]) == 4
-    assert len(bundle["priority_boxes"]) == 4
-    assert len(bundle["sensitivity"]) == 7
-    assert bundle["inspector_grid"]["nrows"] == 81 and bundle["inspector_grid"]["ncols"] == 161
+    assert len(bundle["priority_boxes"]) == len(prio)
+    assert len(bundle["sensitivity"]) == len(sens)
+    assert len(bundle["flight_outcomes"]) == len(fl)
+    assert len(bundle["drift_forward"]) == len(fv)
+    for b_row, csv_row in zip(bundle["priority_boxes"], prio.itertuples()):
+        assert abs(b_row["posterior_mass_pct"] - float(csv_row.posterior_mass_pct)) < 0.01
+
+    # Verify inspector raster buffer lengths & fractional scanning
+    ig = bundle["inspector_grid"]
+    ncells = ig["nrows"] * ig["ncols"]
+    assert (ig["nrows"], ig["ncols"]) == (81, 161)
+    assert len(base64.b64decode(ig["z_m_i16_b64"])) == ncells * 2
+    assert len(base64.b64decode(ig["s1_u8_b64"])) == ncells
+    assert len(base64.b64decode(ig["scan_u8_b64"])) == ncells
+    assert len(base64.b64decode(ig["sea_u8_b64"])) == ncells
+    scan_vals = set(base64.b64decode(ig["scan_u8_b64"]))
+    assert any(0 < v < 100 for v in scan_vals), "Expected fractional scanned cells in inspector_grid"
     assert abs(sum(b["pct"] for b in bundle["depth_histogram"]) - 100.0) < 0.15
+
+    # Regression test: KML generated from P1-P3 (which contain '&' and '<200 m') MUST parse as valid XML!
+    kml_text = format_priority_kml(bundle["priority_boxes"])
+    root_xml = ET.fromstring(kml_text)
+    placemarks = root_xml.findall(".//{http://www.opengis.net/kml/2.2}Placemark")
+    assert len(placemarks) == 3
+    # Ensure docs/app.js defines and invokes escapeXml inside exportPriorityKML
+    app_js = (docs / "app.js").read_text(encoding="utf-8")
+    assert "function escapeXml(" in app_js and "escapeXml(" in app_js
+
+
+def test_export_web_bundle_executes_cleanly_including_empty_boxes(tmp_path: Path):
+    """Directly exercise analysis/web_export.py into tmp_path with normal and empty boxes=[]."""
+    era5 = load_era5()
+    ncep = load_ncep_upper_air()
+    etopo = load_etopo()
+    gmrt = load_gmrt()
+    land_geom, _ = load_land_geometry()
+    df6, df1 = load_aoml_drifters()
+    currents = load_november_currents(df6)
+    boxes, _ = load_expedition_boxes()
+
+    mike_df = mike5_audit()
+    wx_df = summarize_nov3_weather(era5, ncep)
+    ds = summarize_drifter_dataset(df6, df1)
+    bench = benchmark_drifters(df6, df1)
+    fl = simulate_c54_trajectories(ncep, era5, etopo, n_per_branch=40, seed=19)
+    fl_out = summarize_flight_outcomes(fl, etopo)
+    dr = run_drift_inversion(currents, era5, etopo, n_per_anchor=40, seed=19)
+    syn = build_bayesian_synthesis(fl, dr, boxes, etopo, gmrt, ncep)
+    cov_empty = audit_sonar_coverage([], gmrt, syn.lats, syn.lons, syn.posterior_sea_baseline)
+
+    out_empty = export_web_bundle(
+        mike_df=mike_df,
+        wx_df=wx_df,
+        era5=era5,
+        ncep=ncep,
+        drifter_summary=ds,
+        bench_df=bench,
+        df1=df1,
+        flight_outcomes=fl_out,
+        drift=dr,
+        syn=syn,
+        boxes=[],
+        cov_df=cov_empty,
+        etopo=etopo,
+        gmrt=gmrt,
+        land_geom=land_geom,
+        out_dir=tmp_path,
+    )
+    assert out_empty.exists()
+    data = json.loads(out_empty.read_text(encoding="utf-8"))
+    assert data["meta"]["total_captured_pct"] == 0.0
+    assert data["expeditions"] == []
+    assert (tmp_path / "overlay_S7.png").exists()
